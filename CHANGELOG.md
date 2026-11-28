@@ -2,6 +2,17 @@
 
 # Changelog
 
+## [0.1.9] — 2026-11-29
+
+### UI & Fonts (CJK Support)
+- Added Windows system fallback fonts for Simplified/Traditional Chinese, Japanese, Korean, and nickname symbols (`msyh.ttc`, `msjh.ttc`, `YuGothR.ttc`, `malgun.ttf`, `seguisym.ttf`, with `.ttc` support and dynamic `%WINDIR%\Fonts` detection), fixing missing-glyph boxes (`□□□□`) across the server browser, chat, scoreboard, killfeed, and console without increasing executable size.
+
+### Windows Packaging & Releases
+- Embedded an explicit Win7–Win11 `asInvoker` application manifest and synchronized `hnsru.exe` PE version metadata automatically with the release version.
+- Added a `hnsru-vX.Y.Z-win64.zip` archive alongside `hnsru.exe` on GitHub Releases for smoother browser downloads.
+
+---
+
 ## [0.1.8] — 2026-11-28
 
 ### Renderer & Models
