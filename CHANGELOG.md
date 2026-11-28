@@ -2,6 +2,29 @@
 
 # Changelog
 
+## [0.2.0] — 2026-11-29
+
+### UI Redesign, Backdrop Blur & Home Screen
+- Redesigned the main menu and pause overlay in a Momentum-inspired style with a persistent topbar, fullscreen docked Servers/Demos/Options panels, OpenGL 3.3 Dual Kawase backdrop blur, and a procedural ambient background shader.
+- Added **Client Updates & Changelog** and **Steam Friends Playing** (with avatars and one-click Join) widgets on the home screen.
+- Upgraded UI and HUD typography with pixel-snapped glyph rendering, sRGB stem-darkening, and `Bebas Neue Momentum`, `Roboto Mono`, and variable `Open Sans` fonts.
+
+### HUD Layout Editor & HUD Improvements
+- Added visual alignment grid, snap-to-grid/center/edges, hide/show eye toggles, and `HNSRU-HUD` layout share codes (v2).
+- Added interactive corner and edge drag-resize with independent X (width) and Y (height) sizing plus grid/center snapping when `Snap` is active, and raised per-element max scale from `2.00x` to `4.00x`.
+- Split **FOG Notification** out of Speedometer into its own independent HUD editor element.
+- Cleaned up the top spectator banner (player name + team accent only), moved spectated player HP into the main Vitals HUD (even when observer `HIDEHUD_HEALTH` is set), added HP > 255 support from `clientdata_t`/`HealthInfo` and multi-digit classic HUD numbers, and display `∞` when `FL_GODMODE` is set or HP >= `100000`.
+
+### Chat, Console & Options UX
+- Added character-level text selection (`Ctrl+C`/`Ctrl+V`/`Ctrl+A`) and right-click `Copy`/`Cut`/`Paste` context menus across the console, chatbox, and UI text inputs.
+- Added dynamic `con_color` chat styling, team-colored target IDs, merged **Apply Live** into **Save config.cfg**, trimmed trailing float zeros, fixed console `Tab` cycling and input leakage, and enabled offline server filtering in the server browser.
+
+### Audio & Physics
+- Opened SDL2 audio at the native WASAPI device sample rate with a drift-free Catmull-Rom resampler to prevent crackling on USB/Focusrite interfaces.
+- Fixed the CS 1.6 duck hull upper bound (`maxs.z = 32`) for boost/headstand physics parity.
+
+---
+
 ## [0.1.9] — 2026-11-29
 
 ### UI & Fonts (CJK Support)
