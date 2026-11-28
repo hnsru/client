@@ -6,5 +6,5 @@
   "download_url": "https://github.com/hnsru/client/releases/download/v0.1.9/hnsru.exe",
   "sha256": "dd26d5ad0384807dc86da543f4b9fa903f1962befb4eb4ce5b86447653b8dcf5",
   "size": 11225088,
-  "notes": "- Добавлена поддержка системных CJK- и символьных шрифтов Windows (китайский, японский, корейский и спецсимволы в никах) в списке серверов, чате, скорборде, киллфиде и консоли.\n- Добавлен Win7–Win11 `asInvoker`-манифест, автоматическая синхронизация версии в ресурсах `hnsru.exe` и дополнительный `.zip`-архив в релизах для удобного скачивания в браузере.\n"
+  "notes": "- Added Windows system CJK and symbol fallback fonts (Chinese, Japanese, Korean, and nickname symbols) across server browser, chat, scoreboard, killfeed, and console\n- Added Win7-Win11 asInvoker application manifest and automatic PE version metadata sync in hnsru.exe\n- Attached hnsru-v0.1.9-win64.zip archive alongside hnsru.exe on GitHub Releases for smoother browser downloads\n"
 }
