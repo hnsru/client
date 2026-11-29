@@ -1,10 +1,10 @@
 {
   "channel": "release",
-  "version": "0.2.1",
-  "min_version": "0.2.1",
+  "version": "0.2.2",
+  "min_version": "0.2.2",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.2.1/hnsru.exe",
-  "sha256": "9008b09d8def9f6bb48c0ce0ceff4f47cdd481f51c07fde03330c3955f3c62ea",
-  "size": 11823616,
-  "notes": "### HUD & Chat Fixes\n- Fixed pressing `Escape` not closing the in-game chat input (`say` / `say_team`): if a chat context menu is open, the first `Escape` closes the menu and the next closes chat.\n- Fixed FOG notification `CMDS` undercounting scroll commands compared to TAB Jump Stats (`AVG SCROLLS`): `CMDS` now tracks the full 31-tick pre+post jump/duck scroll pattern live during air ticks and finalizes to the exact jump scroll count.\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.2.2/hnsru.exe",
+  "sha256": "3cbcf54b721cf1b54b59d320852a572b27564d7694b3b5db10b7560c2bc98560",
+  "size": 11829248,
+  "notes": "### Video & Viewmodel Customization\n- Restored customizable **Field of View** (`hnsru_fov`, `10..179`, default `90`) and **Viewmodel FOV** (`viewmodel_fov`, `10..179`, default `90`) sliders in **Options -> Video**, wired across both the OpenGL 3.3 and legacy OpenGL renderers as well as the radar FOV cone while preserving sniper scopes, `zoom_sensitivity_ratio`, and server `SetFOV` overrides.\n- Added **Hide Viewmodel** (`hnsru_hide_viewmodel`) dropdown in **Options -> Video** with `0` (Show), `1` (Hide All), and `2` (Hide Knife Only, supporting both stock and custom knife models across GL3 and legacy GL).\n"
 }
