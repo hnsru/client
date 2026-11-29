@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [0.2.2] — 2026-11-29
+
+### Video & Viewmodel Customization
+- Restored customizable **Field of View** (`hnsru_fov`, `10..179`, default `90`) and **Viewmodel FOV** (`viewmodel_fov`, `10..179`, default `90`) sliders in **Options -> Video**, wired across both the OpenGL 3.3 and legacy OpenGL renderers as well as the radar FOV cone while preserving sniper scopes, `zoom_sensitivity_ratio`, and server `SetFOV` overrides.
+- Added **Hide Viewmodel** (`hnsru_hide_viewmodel`) dropdown in **Options -> Video** with `0` (Show), `1` (Hide All), and `2` (Hide Knife Only, supporting both stock and custom knife models across GL3 and legacy GL).
+
+---
+
 ## [0.2.1] — 2026-11-29
 
 ### HUD & Chat Fixes
