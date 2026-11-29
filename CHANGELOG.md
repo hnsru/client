@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [0.2.1] — 2026-11-29
+
+### HUD & Chat Fixes
+- Fixed pressing `Escape` not closing the in-game chat input (`say` / `say_team`): if a chat context menu is open, the first `Escape` closes the menu and the next closes chat.
+- Fixed FOG notification `CMDS` undercounting scroll commands compared to TAB Jump Stats (`AVG SCROLLS`): `CMDS` now tracks the full 31-tick pre+post jump/duck scroll pattern live during air ticks and finalizes to the exact jump scroll count.
+
+---
+
 ## [0.2.0] — 2026-11-29
 
 ### UI Redesign, Backdrop Blur & Home Screen
