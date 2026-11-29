@@ -1,10 +1,10 @@
 {
   "channel": "release",
-  "version": "0.2.2",
-  "min_version": "0.2.2",
+  "version": "0.2.3",
+  "min_version": "0.2.3",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.2.2/hnsru.exe",
-  "sha256": "3cbcf54b721cf1b54b59d320852a572b27564d7694b3b5db10b7560c2bc98560",
-  "size": 11829248,
-  "notes": "### Video & Viewmodel Customization\n- Restored customizable **Field of View** (`hnsru_fov`, `10..179`, default `90`) and **Viewmodel FOV** (`viewmodel_fov`, `10..179`, default `90`) sliders in **Options -> Video**, wired across both the OpenGL 3.3 and legacy OpenGL renderers as well as the radar FOV cone while preserving sniper scopes, `zoom_sensitivity_ratio`, and server `SetFOV` overrides.\n- Added **Hide Viewmodel** (`hnsru_hide_viewmodel`) dropdown in **Options -> Video** with `0` (Show), `1` (Hide All), and `2` (Hide Knife Only, supporting both stock and custom knife models across GL3 and legacy GL).\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.2.3/hnsru.exe",
+  "sha256": "4bf3fcd7debf50c5e9a3c0ed2c4dc2e9031e3c9ea09db566d597f8b32729db92",
+  "size": 11829760,
+  "notes": "### FOV & Mouse Sensitivity Fixes\n- Fixed mouse sensitivity being altered by non-zoomed FOV values (`default_fov` or server `SetFOV >= 89`): zoom sensitivity scaling now applies strictly while scoped (`m_iFOV < 89`).\n- Aligned world FOV, viewmodel FOV, and Hor+ widescreen math with classic CS 1.6 widescreen patches (`gl_widescreen_yfov` enabled by default, Hor+ applied on all non-4:3/5:4 aspect ratios when unzoomed, disabled during sniper zoom, and consistent 4:3 Hor+ viewmodel projection across both GL3 and legacy OpenGL).\n"
 }
