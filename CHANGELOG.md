@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [0.2.3] — 2026-11-29
+
+### FOV & Mouse Sensitivity Fixes
+- Fixed mouse sensitivity being altered by non-zoomed FOV values (`default_fov` or server `SetFOV >= 89`): zoom sensitivity scaling now applies strictly while scoped (`m_iFOV < 89`).
+- Aligned world FOV, viewmodel FOV, and Hor+ widescreen math with classic CS 1.6 widescreen patches (`gl_widescreen_yfov` enabled by default, Hor+ applied on all non-4:3/5:4 aspect ratios when unzoomed, disabled during sniper zoom, and consistent 4:3 Hor+ viewmodel projection across both GL3 and legacy OpenGL).
+
+---
+
 ## [0.2.2] — 2026-11-29
 
 ### Video & Viewmodel Customization
