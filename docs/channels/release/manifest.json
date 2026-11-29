@@ -1,10 +1,10 @@
 {
   "channel": "release",
-  "version": "0.2.0",
-  "min_version": "0.2.0",
+  "version": "0.2.1",
+  "min_version": "0.2.1",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.2.0/hnsru.exe",
-  "sha256": "c9dfb0c8d1f7c52136a92a896d96d7e1e931e1156ca93c2e4a20131e4b956783",
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.2.1/hnsru.exe",
+  "sha256": "9008b09d8def9f6bb48c0ce0ceff4f47cdd481f51c07fde03330c3955f3c62ea",
   "size": 11823616,
-  "notes": "- Momentum-inspired UI redesign with persistent topbar, fullscreen docked Servers/Demos/Options panels, Dual Kawase backdrop blur, and ambient menu shader\n- Added Client Updates & Changelog and Steam Friends Playing (avatars + one-click Join) widgets on the home screen\n- Improved UI/HUD text clarity with pixel-snapped glyph rendering, sRGB stem-darkening, Bebas Neue Momentum, Roboto Mono, and Open Sans fonts\n- Added text selection (Ctrl+C/V/A) and right-click Copy/Cut/Paste across console, chat, and text inputs; merged Apply Live into Save config.cfg; trimmed trailing zeros in float fields\n- Upgraded HUD Layout Editor with alignment grid, corner/edge snap, hide/show toggles, independent X/Y edge/corner resize (scale up to 4.00x), share codes (v2), and separate FOG Notification element\n- Cleaned up spectator name banner, moved spectated HP to the main Vitals HUD, added HP > 255 support from clientdata_t/HealthInfo, and show infinity symbol on FL_GODMODE or huge HP\n- Fixed USB/Focusrite audio crackling via native WASAPI sample-rate output with Catmull-Rom resampler, and fixed CS 1.6 duck hull upper bound (maxs.z = 32)\n"
+  "notes": "### HUD & Chat Fixes\n- Fixed pressing `Escape` not closing the in-game chat input (`say` / `say_team`): if a chat context menu is open, the first `Escape` closes the menu and the next closes chat.\n- Fixed FOG notification `CMDS` undercounting scroll commands compared to TAB Jump Stats (`AVG SCROLLS`): `CMDS` now tracks the full 31-tick pre+post jump/duck scroll pattern live during air ticks and finalizes to the exact jump scroll count.\n"
 }
