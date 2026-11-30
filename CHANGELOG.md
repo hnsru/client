@@ -2,6 +2,37 @@
 
 # Changelog
 
+## [0.4.0] — 2026-12-01
+
+### SDL3 + SDL_GPU Renderer Migration (Direct3D 12 / Vulkan)
+- Migrated the entire client — windowing, input, audio, 3D world/studio renderer, 2D overlay/HUD, BSP minimap radar, and RmlUi interface — from SDL2 + OpenGL to **SDL3 + SDL_GPU** (Direct3D 12 default on Windows 10/11, Vulkan via `-vulkan`) with zero `opengl32.dll` dependency.
+- All shaders are precompiled offline from HLSL SM 6.0 to DXIL and SPIR-V (no runtime shader compilation stutters or external compiler DLLs); removed the obsolete `r_gl3` CVar and toggle.
+- Ported `hnsru_reflex` Low-Latency frame pacing to native `SDL_GPU` (`SDL_SetGPUAllowedFramesInFlight` + `SDL_WaitForGPUSwapchain`), with safe frame-boundary deferral for VSync and latency queue changes.
+- Optimized D3D12 frame pacing by streaming RmlUi geometry through persistent vertex/index buffers, using a 4 MB per-frame bump-allocated upload buffer, batching texture mip-chain uploads, and fixing D3D12 anisotropic sampler rules.
+- Fixed world lightmap `brightness` / `gamma` scaling so map brightness responds accurately together with viewmodels and models.
+
+### 1440p / 4K High-DPI, Multi-Monitor & Fullscreen Fixes
+- Added **Per-Monitor V2 DPI Awareness** (`hnsru.manifest`) and dynamic per-monitor `SDL_GetWindowDisplayScale` scaling in RmlUi: eliminates blurry/pixelated DWM bitmap stretching on 1440p/4K monitors at 125%–200% Windows scale and keeps text razor-sharp when dragging windows between displays (fixes #3).
+- Enumerated display modes across all connected monitors and resolved desktop size from the window's active display so `2560x1440` and higher native resolutions always appear in **Options -> Video**.
+- Fixed CLI flags (`-window`, `-w`, `-h`) overwriting saved fullscreen/resolution settings in the registry, and fixed startup/secondary-monitor fullscreen window sizing.
+
+### Scoreboard HP & Grouped Friends Playing
+- Added a dedicated **`HP` / `DEAD`** column (`PLAYER | VOICE | HP | K | D | MS`) to the Scoreboard with color-coded left-accent pills (green `≥ 60`, amber `30–59`, red `< 30`, muted `DEAD`, `-` when hidden by server) and slightly widened the scoreboard horizontally.
+- Redesigned **Friends Playing** to group Steam friends by server (`N friends · M servers`, server name, `players/max`, ping, wrapped `[avatar] Name` chips, map name, **`Info`** button opening the live Game Info modal, and one-click **`Join`**).
+- **Friends Playing** is now also accessible directly in the in-game **ESC Pause Menu** (docked on the right side).
+
+---
+
+## [0.3.1] — 2026-11-30
+
+### Movement, Camera & Spectator Fixes
+- Restored native GoldSrc `oldz` stair/unduck height smoothing (`150 u/s`) when releasing crouch across all `r_fps_smooth` modes.
+- Fixed Run Boost camera shaking by aligning `pparams->smoothing` with Steam `hw.dll` (`cl.pushmsec`) and bypassing remote player damping on the ground player during Run Boost.
+- Fixed 3rd-person and Free-Look spectator player jitter (`cl_spec_interp`) and spectator radar tracking.
+- Fixed black studio models placed at `origin (0, 0, 0)` (`arte_dela` / `arte_mon`) and refined single-team Scoreboard layout.
+
+---
+
 ## [0.3.0] — 2026-11-30
 
 ### Panorama Clean UI & Vector SVG Overhaul
