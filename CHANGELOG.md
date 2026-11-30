@@ -2,6 +2,25 @@
 
 # Changelog
 
+## [0.3.0] — 2026-11-30
+
+### Panorama Clean UI & Vector SVG Overhaul
+- Unified Panorama Clean dark/gold styling across Main Menu, Developer Console, Loading Screen, Options, Server Browser, and MOTD (removed legacy cyan accent bars and neural-slop badges).
+- Vectorized the HNSRU bear emblem and replaced raster UI icons with native crisp SVGs (`rmlui[svg]` + `lunasvg`) across navigation, server browser favorites (star toggle & security shield column), window close controls, and actions.
+- Added a Star Favorites toggle column and properly aligned status/VAC shield icons in the Server Browser.
+
+### HUD Defaults, NetGraph Editor & Scoreboard
+- Set **Rounded Box** (`rounded-box`) as the default frame style for all HUD elements when unconfigured — including **FOG Notification**, Speedometer, Chat, Vitals, Ammo, Timer, FPS, Killfeed, Spectator Banner, Scoreboard, and NetGraph (per-element `Box` / `Rounded` / `No-Box` overrides remain in the HUD Editor).
+- Added **NetGraph** (`hud-el-netgraph`) to the HUD Layout Editor with full positioning, X/Y resizing, frame style selection, visibility toggle, reset, and share-code round-tripping.
+- Added `hnsru_hud_pre` CVar and Options toggle for the Prestrafe readout.
+- Redesigned Scoreboard layout: placed team scores (`T` / `CT`) above team columns, eliminated overlap with Jump Stats, turned Spectators into compact inline chips, applied automatic display DPI compensation, and made player names brighter and tinted in team colors.
+
+### Updater & Settings Persistence Fix
+- Fixed a race condition and missing flush where in-game settings (`config.cfg`, `hnsru_user.cfg`, pending Options inputs, HUD layout, window layouts, and favorites) could fail to save or get overwritten when restarting via `Update & Restart` or auto-apply: all persistent settings are now flushed synchronously before swapping binaries and launching the updated executable, and parent shutdown wait timeout was raised to 20s.
+- Added `viewmodel_fov`, `cl_spec_interp`, and `cl_disablehtmlmotd` to `hnsru_user.cfg` protection.
+
+---
+
 ## [0.2.3] — 2026-11-29
 
 ### FOV & Mouse Sensitivity Fixes
