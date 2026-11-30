@@ -1,10 +1,10 @@
 {
   "channel": "release",
-  "version": "0.2.3",
-  "min_version": "0.2.3",
+  "version": "0.3.0",
+  "min_version": "0.3.0",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.2.3/hnsru.exe",
-  "sha256": "4bf3fcd7debf50c5e9a3c0ed2c4dc2e9031e3c9ea09db566d597f8b32729db92",
-  "size": 11829760,
-  "notes": "### FOV & Mouse Sensitivity Fixes\n- Fixed mouse sensitivity being altered by non-zoomed FOV values (`default_fov` or server `SetFOV >= 89`): zoom sensitivity scaling now applies strictly while scoped (`m_iFOV < 89`).\n- Aligned world FOV, viewmodel FOV, and Hor+ widescreen math with classic CS 1.6 widescreen patches (`gl_widescreen_yfov` enabled by default, Hor+ applied on all non-4:3/5:4 aspect ratios when unzoomed, disabled during sniper zoom, and consistent 4:3 Hor+ viewmodel projection across both GL3 and legacy OpenGL).\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.3.0/hnsru.exe",
+  "sha256": "51f3297414f5dfed5cc0d6041d1425032bff0569399a0c2dba2fb8fa8e55d4bd",
+  "size": 12350464,
+  "notes": "### Panorama Clean UI & Vector SVG Overhaul\n- Unified Panorama Clean styling across Main Menu, Developer Console, Loading Screen, Options, Server Browser, and MOTD.\n- Vectorized the HNSRU bear logo and switched UI icons to crisp vector SVGs (`rmlui[svg]` + `lunasvg`), including Server Browser Star Favorites and aligned security shield columns.\n\n### HUD Defaults, NetGraph Editor & Scoreboard\n- Set **Rounded Box** as the default frame style across all HUD elements when unconfigured — including **FOG Notification**, Speedometer, Chat, Vitals, Ammo, Timer, FPS, Killfeed, Spectator Banner, Scoreboard, and NetGraph.\n- Added **NetGraph** to the HUD Layout Editor (move, X/Y resize, frame style, visibility, reset, share codes) and added `hnsru_hud_pre` toggle.\n- Redesigned Scoreboard: team scores above columns, non-overlapping Jump Stats panel, compact inline Spectators strip, automatic display DPI compensation, and brighter team-colored player names.\n\n### Updater & Settings Persistence Fix\n- Fixed in-game settings (`config.cfg`, `hnsru_user.cfg`, pending Options fields, HUD/window layouts, favorites) not saving or getting overwritten during self-update restart (`Update & Restart` / auto-apply) by flushing all persistent state synchronously before launching the updated binary and extending parent-exit wait timeout to 20s.\n- Added `viewmodel_fov`, `cl_spec_interp`, and `cl_disablehtmlmotd` to `hnsru_user.cfg` protection.\n"
 }
