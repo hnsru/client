@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [0.4.1] — 2026-12-01
+
+### Renderer Fixes
+- Fixed standalone external `.bsp` brush models spawned by server plugins (such as BlockMaker / Surf ramps and custom `.bsp` props) rendering invisible while keeping collision: external `mod_brush` models now cache their own GPU vertex buffers, textures, and lightmap atlases independently of the main map (`g_worldmodel`), support `.bsp` models compiled without lightmaps, and free GPU resources cleanly on level change.
+
+---
+
 ## [0.4.0] — 2026-12-01
 
 ### SDL3 + SDL_GPU Renderer Migration (Direct3D 12 / Vulkan)
