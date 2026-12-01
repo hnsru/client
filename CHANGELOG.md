@@ -2,6 +2,24 @@
 
 # Changelog
 
+## [0.5.2] — 2026-12-02
+
+### Nightvision & Lighting Fixes (KZ Fullbright + Vanilla NVG)
+- Fixed **KZ / Kreedz / AMXX nightvision** (`SVC_LIGHTSTYLE(0, "#")` / `"#OFF"` and any lightstyle character `< 'a'`) turning the map and models pitch black instead of fullbright — now matches vanilla GoldSrc overflow lighting behavior on both world lightmaps and studio models.
+- Restored **vanilla CS 1.6 nightvision** (`NVGToggle`) dynamic light illumination in dark areas by reusing a dedicated dlight key instead of dropping NVG dlights, avoiding dlight pool exhaustion at high FPS.
+
+### Gameplay, FOV Security & Controls
+- Eliminated the **high-FOV wall/ceiling peeking exploit** by dynamically tightening the camera near plane across all FOV values (`10..179`) and aspect ratios while preserving Reversed-Z depth precision.
+- Restored classic CS 1.6 **ESC + LMB grenade hold**: opening the in-game ESC pause menu no longer clears held engine keys (Console, Options, Server Browser, Buy, and Team menus still clear held keys safely).
+
+### HUD, Scoreboard, Options & Console Fixes
+- Added a **Hide / Show Jump Stats** toggle for the Tab scoreboard — toggle directly from the scoreboard (with automatic scoreboard re-centering and a `+ STATS` restore button) or via **HUD Editor** (`Jump Stats` visibility & HUD Share Code support, localized in EN / RU / ZH-CN).
+- Fixed **No-Box** HUD frame mode flashing a red panic box behind the round timer under 60 seconds, as well as background leaks on low-health capsules, voice pills, spectator pills, and teamkill feed rows.
+- Fixed **decimal CVars** (`volume 0.01`, `MP3Volume`, `hnsru_vol_*`, `r_saturation`, `cl_crosshairsize`, `cl_radar_scale`, etc.) silently rounding or resetting to `0` on startup, closing Options, or exiting the game due to range-slider step quantization; reduced `volume` and `MP3Volume` slider step to `0.01`.
+- Fixed **Developer Console** printing delayed uncolored (`con_color`) duplicate chat messages whenever the legacy 5-line chat buffer scrolled.
+
+---
+
 ## [0.5.1] — 2026-12-01
 
 ### Direct3D 11 Fallback & Legacy GPU Compatibility
