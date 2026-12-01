@@ -2,7 +2,7 @@
 
 # HNSRU Client (x64)
 
-Кастомный 64-битный клиент для Counter-Strike 1.6 (HNS / KZ / Surf) с интерфейсом Tactical Glass Visor, split-loop движком, Reflex-Lite и встроенным автообновлением.
+Кастомный 64-битный клиент для Counter-Strike 1.6 (HNS / KZ / Surf) на движке **SDL3 + SDL_GPU** (**Direct3D 12** и **Vulkan**) с **MSAA** и **Reversed-Z**, **Split-Loop** до 1000 FPS при честной физике 100/133, **Reflex-Lite**, мультиязычным интерфейсом **Panorama Clean** (**EN / RU / ZH-CN**) и автообновлением с подписью Ed25519.
 
 - **Страница загрузок и список изменений:** https://hnsru.github.io/client/
 - **История изменений:** [CHANGELOG_RU.md](CHANGELOG_RU.md)

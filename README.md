@@ -2,7 +2,7 @@
 
 # HNSRU Client (x64)
 
-A custom 64-bit Counter-Strike 1.6 client built for **HNS, KZ, and Surf** — featuring the **Tactical Glass Visor** interface, **Split-Loop** 500+ visual FPS with authentic 100/133 physics, **Reflex-Lite** low-latency input, and built-in automatic updates.
+A custom 64-bit Counter-Strike 1.6 client built for **HNS, KZ, and Surf** — featuring an **SDL3 + SDL_GPU** renderer (**Direct3D 12** & **Vulkan**) with **MSAA** and **Reversed-Z**, **Split-Loop** up to 1000 visual FPS with authentic 100/133 physics, **Reflex-Lite** low-latency input, a multi-language **Panorama Clean** UI (**EN / RU / ZH-CN**), and Ed25519-signed automatic updates.
 
 - **Download Page & Live Changelog:** https://hnsru.github.io/client/
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)

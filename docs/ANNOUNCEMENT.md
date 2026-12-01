@@ -1,10 +1,10 @@
 **English** | [Русский](ANNOUNCEMENT_RU.md)
 
-# HNSRU Client v0.1.0 (x64) — The Modern CS 1.6 Client for HNS, KZ & Surf
+# HNSRU Client v0.5.0 (x64) — The Modern CS 1.6 Client for HNS, KZ & Surf
 
 **HNSRU Client** is a rebuilt 64-bit Counter-Strike 1.6 client crafted specifically for the **Hide'n'Seek, Kreedz (KZ), and Surf** community.
 
-Everything runs from a single clean `hnsru.exe` (without legacy UI or browser bloat), connects directly to your running Steam client, delivers a modern **OpenGL 3.3** renderer, decouples **500+ visual FPS** from classic physics, and features a cohesive **Tactical Glass Visor** interface.
+Everything runs from a single clean `hnsru.exe` (zero legacy UI/browser bloat and no `opengl32.dll` dependency), connects directly to your running Steam client, renders on a native **SDL3 + SDL_GPU** engine (**Direct3D 12** & **Vulkan**) with **MSAA**, **Reversed-Z**, and **CPU occlusion culling**, decouples up to **1000 visual FPS** from authentic **100/133 Hz** physics, and delivers a crisp **Panorama Clean** vector SVG interface in **English, Russian, and Chinese**.
 
 ![HNSRU Client Main Menu](assets/01_main_menu.png)
 
@@ -12,66 +12,82 @@ Everything runs from a single clean `hnsru.exe` (without legacy UI or browser bl
 
 ## Table of Contents
 
-1. [Silky 500+ Visual FPS with Authentic 100/133 Physics (Split-Loop)](#1-silky-500-visual-fps-with-authentic-100133-physics-split-loop)
-2. [Ultra-Low Input Lag: Reflex-Lite (`hnsru_reflex`)](#2-ultra-low-input-lag-reflex-lite-hnsru_reflex)
-3. [Modern OpenGL 3.3 Renderer & Instant Video Changes](#3-modern-opengl-33-renderer--instant-video-changes)
+1. [Silky Visual FPS (up to 1000) with Authentic 100/133 Physics (Split-Loop)](#1-silky-visual-fps-up-to-1000-with-authentic-100133-physics-split-loop)
+2. [Ultra-Low Input Lag: Native SDL_GPU Reflex-Lite (`hnsru_reflex`)](#2-ultra-low-input-lag-native-sdl_gpu-reflex-lite-hnsru_reflex)
+3. [Direct3D 12 / Vulkan Renderer, MSAA, Post-FX & 4K High-DPI](#3-direct3d-12--vulkan-renderer-msaa-post-fx--4k-high-dpi)
 4. [HNS / KZ / Surf Tools: FOG, ShowPre & Jump Stats](#4-hns--kz--surf-tools-fog-showpre--jump-stats)
-5. [Tactical Glass Visor UI & Interactive HUD Editor](#5-tactical-glass-visor-ui--interactive-hud-editor)
+5. [Panorama Clean UI, Multi-Language (`EN / RU / ZH-CN`) & Interactive HUD Editor](#5-panorama-clean-ui-multi-language-en--ru--zh-cn--interactive-hud-editor)
 6. [CS:GO-Style Crosshair & Live Map Radar](#6-csgo-style-crosshair--live-map-radar)
-7. [Steam Server Browser, Avatars, Friends & Per-Player Mute](#7-steam-server-browser-avatars-friends--per-player-mute)
-8. [Crisp 48 kHz Audio, Category Mixer & Fast Map Downloads](#8-crisp-48-khz-audio-category-mixer--fast-map-downloads)
+7. [Scoreboard HP, Grouped Friends Playing, Server Browser & Voice Controls](#7-scoreboard-hp-grouped-friends-playing-server-browser--voice-controls)
+8. [Native 48 kHz Audio, Category Mixer & Fast Map Downloads](#8-native-48-khz-audio-category-mixer--fast-map-downloads)
 9. [Demos (`.dem`), Safe HTML MOTD & Server Compatibility](#9-demos-dem-safe-html-motd--server-compatibility)
 10. [Fair Play & Design Choices](#10-fair-play--design-choices)
 11. [Quick Player Command Reference](#11-quick-player-command-reference)
 
 ---
 
-## 1. Silky 500+ Visual FPS with Authentic 100/133 Physics (Split-Loop)
+## 1. Silky Visual FPS (up to 1000) with Authentic 100/133 Physics (Split-Loop)
 
-In classic CS 1.6, your screen refresh rate is locked to movement physics: if you raise `fps_max` to get smooth visuals on a 144/240/360 Hz monitor, jump gravity breaks, surf ramps start sticking, and servers kick you for high FPS.
+In classic CS 1.6, your display refresh rate is locked to movement physics: if you raise `fps_max` to get smooth visuals on a 144/240/360/500 Hz monitor, jump gravity breaks, surf ramps start sticking, and servers kick you for high FPS.
 
-**HNSRU Client** splits rendering from movement timing cleanly:
+**HNSRU Client** separates rendering from movement timing at the engine level:
 
 | Setting | What it means in plain English | Player recommendation |
 | :--- | :--- | :--- |
 | **`fps_max`** | **Your real physics & movement rate** (how often jumps, strafes, speed, and server updates are calculated). | **`100`** for HNS/KZ/Public, **`133`** for Surf. Servers see your exact physical rate (`100` or `133`). |
 | **`fps_override`** | Allows setting physical `fps_max` above 100 (such as 133 for surf). | Enabled automatically when picking the `133 FPS Surf` preset. |
-| **`r_fps_max`** | **Visual FPS** sent to your monitor — does **not** alter jump height, gravity, or movement speed! | **`500`** (default) or match your monitor (`240`, `360`, `500`). Set `0` to turn off split-loop. |
+| **`r_fps_max`** | **Visual FPS** sent to your monitor (up to **`1000`**) — does **not** alter jump height, gravity, or movement speed! | **`500`** (default) or match your monitor (`240`, `360`, `500`, `1000`). Set `0` to turn off split-loop. |
+| **`r_fps_unfocused`** | **Alt-Tab FPS limit** when the game window is unfocused — cuts idle GPU/CPU usage without breaking Split-Loop physics. | **`60`** (default). Set `0` to disable unfocused limiting. |
 | **`r_fps_smooth`** | Camera pacing mode at high `r_fps_max`:<br>• **`0` — Raw CS 1.6**: zero added delay, instant raw 1.6 mouse feel;<br>• **`1` — Interpolated**: butter-smooth camera motion on 240–500 Hz screens;<br>• **`2` — Extrapolated**: responsive predictive smoothing with no sluggish feel. | **`0`** for snappy HNS/KZ strafing, **`1`** for Surf or relaxing spectating. |
-| **`cl_spec_interp`** | Smoothness of other players and spectator camera movement (in seconds). | **`0.05`** (default) — crisp, fluid air movement even at 500 FPS. |
+| **`cl_spec_interp`** | Zero-extrapolation smoothing for other players and spectator camera movement (in seconds). | **`0.05`** (default) — crisp, jitter-free air movement even at 500+ FPS. |
+
+- **Authentic CS 1.6 Movement & Boost Parity**: restores native GoldSrc `oldz` stair/unduck height smoothing (`150 u/s`), fixes Run Boost camera shaking, and fixes duck hull bounds during HNS Boost player stacking.
 
 ![HNS / Physics Settings & Split-Loop](assets/05_options_physics.png)
 
 ### Redesigned `net_graph` with Real Physics FPS Readout
-Classic `net_graph` often broke on modern drivers or overlapped HUD panels. We rebuilt it (`net_graph 1 / 2 / 3`) and added your **live physics FPS** right next to render FPS:
+Classic `net_graph` often broke on modern drivers or overlapped HUD panels. We rebuilt it (`net_graph 1 / 2 / 3`), integrated it into the **HUD Layout Editor**, and added your **live physics FPS** right next to render FPS:
 - White number on the left (`500.0 fps`) — your **visual frame rate**.
 - Green **`eng 100.0`** and **`min 99.8`** — your actual **physics engine rate** and recent minimum. When `eng` stays green, physics are rock-solid at `100` Hz with zero jump stutter; if it turns yellow/red, something on your PC is dipping real physics ticks.
 
 ---
 
-## 2. Ultra-Low Input Lag: Reflex-Lite (`hnsru_reflex`)
+## 2. Ultra-Low Input Lag: Native SDL_GPU Reflex-Lite (`hnsru_reflex`)
 
 Even with high FPS or VSync on, many players notice a slightly floaty or rubbery mouse feel on modern GPUs. That comes from queued frames piling up ahead of what you actually see on screen, adding invisible lag between hand movement and crosshair motion.
 
-**Reflex-Lite (`hnsru_reflex`)** cuts out that queue and lines up mouse sampling with each frame:
+**Reflex-Lite (`hnsru_reflex`)** uses native **`SDL_GPU`** frame-in-flight pacing (`SDL_SetGPUAllowedFramesInFlight` + `SDL_WaitForGPUSwapchain`) to eliminate that queue and line up mouse sampling with each frame:
 
 - **`hnsru_reflex 0` (Off)** — standard classic pacing without queue control.
 - **`hnsru_reflex 1` (On — recommended default)** — the sweet spot of smooth frame times and snappy aim:
   1. **Prevents GPU frame buildup**: frames don't stack up behind the scenes waiting to display.
   2. **Just-in-time mouse read**: samples your mouse right before the new frame begins rendering instead of sitting idle after polling early.
-  3. **With VSync (`gl_vsync 1`)**: locks smoothly to screen refresh without the traditional heavy VSync mouse lag.
+  3. **With VSync (`gl_vsync 1`)**: locks smoothly to screen refresh without traditional heavy VSync mouse lag, with safe frame-boundary swapchain updates.
 - **`hnsru_reflex 2` (Boost)** — aggressive competitive mode for HNS/KZ and 240+ Hz displays, trimming timing margins down to squeeze out every last bit of mouse responsiveness.
 
 > **How it feels in game:** strafes and flicks feel noticeably tighter, subtle mouse float at 100 physics FPS or under VSync disappears, and `r_fps_max` frame pacing stays steady.
 
 ---
 
-## 3. Modern OpenGL 3.3 Renderer & Instant Video Changes
+## 3. Direct3D 12 / Vulkan Renderer, MSAA, Post-FX & 4K High-DPI
 
-- **Updated GL3 Renderer (`r_gl3 1`)**: a modern 64-bit OpenGL 3.3 pipeline built for stable high FPS and crisp rendering across old and new maps.
-- **Change resolution & window mode on the fly (`Options -> Video`)**: switch Fullscreen / Windowed, aspect ratios (`4:3`, `16:10`, `16:9`), and Stretch Aspect (stretched vs black bars) **without restarting or disconnecting from your server**.
-- **True widescreen FOV (`gl_widescreen_yfov`)**: proper Hor+ field of view on `16:9` / `16:10` displays so edges aren't cropped (or toggle it off for classic `90°` framing).
-- **One-click competitive presets**: `100 FPS HNS/KZ`, `133 FPS Surf`, and `HNSRU Optimal Network (100k / 101 / 0.01)`.
+HNSRU Client runs on a modern **SDL3 + SDL_GPU** graphics stack with zero `opengl32.dll` dependency and offline precompiled **HLSL SM 6.0** shaders (DXIL + SPIR-V) — meaning zero runtime shader-compilation stutters:
+
+- **Direct3D 12 & Vulkan GPU Backends**: uses native **Direct3D 12** by default on Windows 10/11, or switch to **Vulkan** directly in **`Options -> Video`** (or via `-vulkan` / `-d3d12`).
+- **Live Hardware MSAA (`r_msaa 0 / 2 / 4 / 8`) & Alpha-to-Coverage (`r_msaa_a2c`)**: smooths jagged edges across world geometry, grates, ladders, and masked textures — switches live without restarting.
+- **Reversed-Z Depth Buffer (`D32_FLOAT`)**: eliminates far-distance Z-fighting across world geometry, viewmodels, skyboxes, and decals.
+- **Composite Post-FX Pass**: pre-UI post-processing with **Bayer 8×8 Dithering** (`gl_dither`), **Color Saturation** (`r_saturation`), and post-gamma (`r_post_gamma`), plus accurate world lightmap `brightness` / `gamma` scaling.
+- **High-FPS Renderer Optimizations**:
+  - Conservative 128×64 SSE2 **CPU Software Occlusion Culling** (`r_occlusion`) with zero false-occlusion guarantees to skip occluded models and brush entities on complex maps;
+  - Static device-local **BSP index buffers**, brush backface culling, load-time **Studio submesh sorting**, static prop caching, and O(1) GPU texture handle management;
+  - Full rendering support for external standalone `.bsp` brush models spawned by server plugins (BlockMaker / Surf ramps) and `cl_minmodels` / `cl_min_t` / `cl_min_ct` / VIP model overrides.
+- **1440p / 4K High-DPI (Per-Monitor V2) & Multi-Monitor**:
+  - Renders UI and fonts in crisp native physical pixels at 125%–200% Windows scaling (no blurry DWM stretching) and discovers full native resolutions across all connected monitors;
+  - Switch Fullscreen / Windowed, aspect ratios (`4:3`, `16:10`, `16:9`), and Stretch Aspect **on the fly without restarting or disconnecting**, with clean startup/exit and zero windowed black flash.
+- **Custom FOV, Viewmodel & Persistent Texture Filtering**:
+  - Customizable **World FOV** (`hnsru_fov`, `10..179`), **Viewmodel FOV** (`viewmodel_fov`, `10..179`), and **Hide Viewmodel** (`hnsru_hide_viewmodel`: Show / Hide All / Hide Knife Only);
+  - True **Hor+ widescreen FOV** (`gl_widescreen_yfov`) with classic unzoomed mouse sensitivity parity (sniper `zoom_sensitivity_ratio` applies strictly while scoped);
+  - Persistent `gl_texturemode` filtering (Trilinear, Bilinear, Nearest, Nearest No-Mipmaps) that stays saved across restarts and applies cleanly to maps and models.
 
 ---
 
@@ -79,11 +95,11 @@ Even with high FPS or VSync on, many players notice a slightly floaty or rubbery
 
 Instead of rough plugin overlays, we built accurate **movement telemetry directly into the client** following standard server rules:
 
-- **Live Jump Feedback (`hnsru_hud_fog 1`)**: pops up cleanly above your speedometer right after takeoff:
-  - Jump type (**`BHOP`**, **`GS`**, **`SGS`**), exact **`FOG`** (frames on ground), **`IDEAL`** / **`FAIL`** badge, real takeoff speed (`u/s`), and scroll count (**`CMDS`**).
-  - Gently fades out after ~2.2 seconds so your screen stays clear during runs.
+- **Independent Jump Feedback (`hnsru_hud_fog 1`)**: its own customizable HUD element that pops up cleanly right after takeoff:
+  - Jump type (**`BHOP`**, **`GS`**, **`SGS`**), exact **`FOG`** (frames on ground), **`IDEAL`** / **`FAIL`** badge, real takeoff speed (`u/s`), and full 31-tick pre+post scroll count (**`CMDS`**);
+  - Gently fades out after ~2.2 seconds so your screen stays clear during runs;
   - Works **even with the modern HUD disabled (`hnsru_hud 0`)** — classic sprite fans keep full FOG feedback!
-- **Rock-steady Speedometer (`hnsru_hud_speed 1`)**: crisp `u/s` readout with dynamic speed colors (white → gold → green → ice blue) that never jitters vertically.
+- **Rock-steady Speedometer (`hnsru_hud_speed 1`) & Prestrafe (`hnsru_hud_pre 1`)**: crisp `u/s` readout with dynamic speed colors (white → gold → green → ice blue) and optional Prestrafe display.
 
 ![In-Game HUD: FOG 1 IDEAL, Radar, AMXX Menu, net_graph & Telemetry](assets/02_hud_telemetry.png)
 
@@ -92,34 +108,40 @@ Instead of rough plugin overlays, we built accurate **movement telemetry directl
   - **`IDR`** (ideal rate plus early `Fast` vs late `Slow` scroll split);
   - **`AVG PRE`** (average pre-strafe speed) and **`AVG SCROLLS`** per jump.
 
-![Scoreboard (TAB) with Steam Avatars & Jump Stats](assets/03_scoreboard_jumpstats.png)
+![Scoreboard (TAB) with HP Column, Steam Avatars & Jump Stats](assets/03_scoreboard_jumpstats.png)
 
 ---
 
-## 5. Tactical Glass Visor UI & Interactive HUD Editor
+## 5. Panorama Clean UI, Multi-Language (`EN / RU / ZH-CN`) & Interactive HUD Editor
 
-Every screen — from Main Menu to Buy Menu and Scoreboard — shares one cohesive **Tactical Glass Visor** look: dark slate translucent panels, sharp borders, ice-blue highlights, and clean contrast on bright and dark maps alike.
+Every screen — from Main Menu to Buy Menu, Options, and Scoreboard — follows a unified dark/gold **Panorama Clean** design with crisp **vector SVG icons**, persistent topbar navigation, Dual Kawase backdrop blur, animated menu background, and a live **Client Updates & Changelog** strip right on the home screen.
+
+### Multi-Language Localization (`EN / RU / ZH-CN`)
+- All 18 RmlUi screens are fully translated into **English**, **Russian**, and **Simplified Chinese**.
+- **Automatic OS language detection** on first launch (`hnsru_lang "auto"`), plus **instant live language switching without restarting** from **`Options -> Player`** or the compact **`EN / RU / 中文`** button in the topbar.
+- **Zero-hardcode JSON dictionaries**: override or contribute translations via external `<exe_dir>/hnsru_lang/*.json` or `<gamedir>/hnsru_lang/*.json` files, backed by Unicode CLDR pluralization and **bilingual UTF-8 Options search** (search simultaneously by English, Russian, or Chinese labels and CVar names).
 
 ### Drag-and-Drop HUD Editor (`hnsru_hud_edit` or Pause Menu)
-**Drag any HUD element with your mouse, nudge with Arrow keys** (`Shift` for bigger steps), and **scale cleanly from `0.50x` to `2.00x`**:
-- Health & Armor, Weapon & Ammo, Round Timer, Speed & FOG, Chat Feed, Minimap Radar, Voice Speakers, Killfeed, FPS Counter, Spectator Banner, Scoreboard.
-- Layouts save automatically to `cstrike/hnsru_hud_layout.cfg`.
+**Drag any HUD element with your mouse, resize X and Y independently from corners or edges, nudge with Arrow keys** (`Shift` for ratio lock / bigger steps), toggle **Grid & Snap** (grid, screen center, edges), and **scale cleanly from `0.50x` to `4.00x`**:
+- **All customizable widgets**: Health & Armor (supports HP > 255, `∞` godmode readout, and spectated target HP), Weapon & Ammo, Round Timer, Speedometer, separate **FOG Notification**, Chat Feed, Minimap Radar, Voice Speakers, Killfeed, FPS Counter, Spectator Banner, Scoreboard, and **NetGraph**.
+- **Per-element Frame Styles & Visibility**: switch any widget between **`Rounded`** (default), **`Box`**, and **`No-Box`**, or toggle visibility with the eye icon.
+- **Shareable HUD Codes (`HNSRU-HUD-...`)**: copy and import complete HUD layouts in one click; layouts save automatically to `cstrike/hnsru_hud_layout.cfg`.
 
 ![Interactive HUD Layout Editor](assets/04_hud_editor.png)
 
 ### More UI Upgrades
 - **Classic HUD Toggle (`hnsru_hud 0`)**: brings back classic green/amber 1.6 sprites anytime while keeping crisp UTF-8 chat, AMXX menus, server HUD/DHUD text, and FOG notifications.
-- **Unicode Chat & Avatars**: full UTF-8 support (Cyrillic & international text), team/all chat, and smooth scrolling history.
+- **Unicode Chat, CJK Fallback & Text Selection**: full UTF-8 support (Cyrillic, CJK, and Windows system symbol fallback fonts), character-level text selection (`Ctrl+C` / `Ctrl+V` / `Ctrl+A`), and right-click `Copy` / `Cut` / `Paste` context menus across Console, Chat, and UI inputs.
 - **Clean AMXX Menus & Server Text**: checkpoint menus, KZ timers, and map records render cleanly without flicker, preserving right-aligned columns (`\R`) and colors (`\r`, `\y`, `\w`, `\d`).
-- **Developer Console**: slide-down translucent console with command history, live autocomplete suggestions, line selection, and one-click copy to clipboard.
+- **Developer Console**: translucent console with command history, live autocomplete suggestions, character selection, and one-click copy to clipboard.
 
 ![Developer Console with Autocomplete](assets/08_console.png)
 
-- **Tactical Buy Menu & Team Select**: all familiar CS 1.6 hotkeys (`1–8`, `0` back, `A / F1` Auto-Buy, `R / F2` Re-Buy) with weapon stat previews and budget highlights.
+- **Buy Menu & Team Select**: all familiar CS 1.6 hotkeys (`1–8`, `0` back, `A / F1` Auto-Buy, `R / F2` Re-Buy) with weapon stat previews and budget highlights.
 
-![Tactical Glass Buy Menu](assets/09_buy_menu.png)
+![Buy Menu](assets/09_buy_menu.png)
 
-- **Key Bindings (`Options -> Key Bindings`)**: up to 2 binds per action (keyboard, mouse, and **scroll wheel** for jump/duck), plus custom command binds (`say /cp`, `+hook`, etc.).
+- **Live Options Search & Key Bindings (`Options -> Key Bindings`)**: filter any setting or CVar across all tabs instantly, bind up to 2 keys per action (keyboard, mouse, and **scroll wheel** for jump/duck), plus custom command binds (`say /cp`, `+hook`, etc.).
 
 ---
 
@@ -144,21 +166,25 @@ Most HNS, KZ, and Surf maps don't ship `overviews/*.bmp` files, leaving the clas
 
 ---
 
-## 7. Steam Server Browser, Avatars, Friends & Per-Player Mute
+## 7. Scoreboard HP, Grouped Friends Playing, Server Browser & Voice Controls
 
+- **Redesigned Scoreboard (`TAB`)**:
+  - Dedicated **`HP` / `DEAD`** column (`PLAYER | VOICE | HP | K | D | MS`) with color-coded status pills (`≥ 60` green, `30–59` amber, `< 30` red, muted `DEAD`, `-` when hidden by server);
+  - Team scores (`T` / `CT`) placed cleanly above each team column, brighter team-colored names, compact inline Spectators chips, Steam avatars (`scoreboard_showavatars 1`), and zero-overlap Jump Stats.
+- **Instant Voice Control in `TAB`**: click **Mouse1 / Mouse2** in Scoreboard to reveal the cursor, press **`M` (Mute)** or set **per-player volume (`0%..200%`)** — saved automatically by SteamID64! Right-click opens their Steam profile in Steam Overlay.
+- **Grouped Friends Playing (Main Menu & ESC Pause Menu)**:
+  - Groups online Steam friends by server (`N friends · M servers`, server name, player count, ping, avatar chips, map name, live **`Info`** modal, and one-click **`Join`**) — available right on the Main Menu and docked inside the in-game **ESC Pause Menu**.
 - **Built-in Steam Server Browser**:
-  - **`Favorites`**, **`History`**, **`LAN`**, **`Friends`** (see which server your Steam friends are playing on right now), and **`Direct`** (`ip:port` connect with password & Reconnect);
-  - Live ping, column sorting, **`VAC`**, **`PW`**, **`*`** badges, collapsible filters, **`Game Info`** player/time modal, and right-click context menu.
-- **Steam Avatars**: shown in Scoreboard (`TAB`), Chat, and Voice panel (`scoreboard_showavatars 1`).
-- **Instant Voice Control in `TAB`**: click **Mouse1 / Mouse2** in Scoreboard to reveal the cursor, press **`M` (Mute)** or set **per-player volume (`0%..200%`)** — saved automatically per player! Right-click opens their Steam profile in Steam Overlay.
+  - **`Favorites`** (with one-click Star toggle), **`History`**, **`LAN`**, **`Friends`**, and **`Direct`** (`ip:port` connect with password & Reconnect);
+  - Live ping, column sorting, vector **`VAC`**, **`PW`**, and favorite star icons, collapsible filters, **`Game Info`** player/time modal, and right-click context menu.
 
 ![Steam Server Browser](assets/07_server_browser.png)
 
 ---
 
-## 8. Crisp 48 kHz Audio, Category Mixer & Fast Map Downloads
+## 8. Native 48 kHz Audio, Category Mixer & Fast Map Downloads
 
-- **Upgraded 48 kHz Voice & Audio (`voice_hq 1`)**: clean, distortion-free voice comms with clipping protection.
+- **Native 48 kHz WASAPI Linear Audio Resampler & HQ Voice (`voice_hq 1`)**: eliminates USB DAC crackling and delivers crisp, distortion-free 48 kHz game audio and voice comms with clipping protection.
 - **Per-Category Volume Mixer (`Options -> Audio`)**:
   - `hnsru_vol_steps` — **footsteps** (keep crisp at 100%);
   - `hnsru_vol_weapons` — gunshots & knife swings;
@@ -172,12 +198,13 @@ Most HNS, KZ, and Surf maps don't ship `overviews/*.bmp` files, leaving the clas
 
 ## 9. Demos (`.dem`), Safe HTML MOTD & Server Compatibility
 
-- **32-bit CS 1.6 & HL25 Demo Playback**: play old `.dem` recordings seamlessly on x64 using the Demo Browser and compact **`F2`** playback bar (pause, seek, `0.25x .. 4x` speed, frame step).
+- **32-bit CS 1.6 & HL25 Demo Playback**: play old `.dem` recordings seamlessly on x64 using the Demo Browser and compact **`F2`** playback bar (pause, seek, `0.25x .. 4x` speed, frame step) with smooth 500+ FPS playback interpolation.
 - **Safe HTML MOTD**:
   - Server rules, rank pages, and stats open cleanly with optional auto-mute (`hnsru_motd_mute 1`) or plain-text mode (`cl_disablehtmlmotd 1`);
   - Locked down to standard web pages (`http://` / `https://`) without risky local links or redirects.
 - **Improved Classic Server Compatibility**:
-  - Fixes false `Fake client. Connection was in idle state.` kicks when connecting to classic servers;
+  - Fixes false `Fake client. Connection was in idle state.` kicks on classic servers;
+  - Serializes `custom.hpk` in authentic 32-bit GoldSrc layout for full `hl.exe` and server spray compatibility;
   - Preserves smooth compatibility with standard server file and setting checks.
 
 ---
@@ -196,10 +223,11 @@ This is a deliberate Fair Play choice for **KZ/HNS/Surf World Records (WR)**:
 ### Other Core Decisions
 - **Genuine Steam Only**: connects directly to your running Steam client for real accounts, avatars, friends, and voice chat.
 - **Single `hnsru.exe` Executable**: zero messy DLL mismatches in your game folder.
-- **Built-in Auto-Updater & Dual Channels**:
+- **Ed25519-Signed Auto-Updater & Safe Config Persistence**:
   - Updates from **`release`** by default, or add **`-beta`** to launch options for preview builds;
   - Never restarts mid-match — shows a clean **`CLIENT OUTDATED`** top pill in-game instead;
-  - Pops up a concise changelog after updating, or check it anytime via `hnsru_changelog` in console.
+  - Atomically flushes all configs (`config.cfg`, `hnsru_user.cfg`), HUD layouts, window layouts, and favorites before restarting into an update;
+  - Check the latest patch notes anytime via the home screen or `hnsru_changelog` in console.
 
 ---
 
@@ -208,16 +236,26 @@ This is a deliberate Fair Play choice for **KZ/HNS/Surf World Records (WR)**:
 | Command / CVar | Default | Description |
 | :--- | :--- | :--- |
 | `fps_max` | `100` | Real physics & movement rate (`100` HNS/KZ, `133` Surf) |
-| `r_fps_max` | `500` | Visual display FPS (`0` to disable Split-Loop) |
+| `r_fps_max` | `500` | Visual display FPS up to `1000` (`0` to disable Split-Loop) |
+| `r_fps_unfocused` | `60` | Alt-Tab / unfocused FPS cap (`0` to disable) |
 | `r_fps_smooth` | `0` | Camera pacing (`0` Raw 1.6 / `1` Lerp / `2` Extrap) |
 | `cl_spec_interp` | `0.05` | Smoothness of player & spectator interpolation |
-| `hnsru_reflex` | `1` | Reflex-Lite low-latency input (`0` Off / `1` On / `2` Boost) |
+| `hnsru_reflex` | `1` | Native `SDL_GPU` Reflex-Lite low-latency pacing (`0` Off / `1` On / `2` Boost) |
+| `r_msaa` | `0` | Live hardware MSAA anti-aliasing (`0` / `2` / `4` / `8`) |
+| `r_msaa_a2c` | `1` | MSAA Alpha-to-Coverage for grates, ladders & masked textures |
+| `r_occlusion` | `1` | Conservative SSE2 CPU software occlusion culling (`0` / `1`) |
+| `r_saturation` | `1.0` | Post-FX color saturation multiplier (`0.0..2.0`) |
+| `gl_dither` | `1` | Pre-UI Bayer 8×8 dithering pass (`0` / `1`) |
+| `hnsru_fov` | `90` | Custom world Field of View (`10..179`) |
+| `viewmodel_fov` | `90` | Custom viewmodel Field of View (`10..179`) |
+| `hnsru_hide_viewmodel` | `0` | Viewmodel visibility (`0` Show / `1` Hide All / `2` Hide Knife Only) |
+| `hnsru_lang` | `auto` | Interface language (`auto` / `en` / `ru` / `zh_cn`) |
 | `net_graph` | `0` | Network graph & physics FPS monitor (`0..3`) |
-| `r_gl3` | `1` | Modern OpenGL 3.3 renderer |
-| `hnsru_hud` | `1` | Tactical Glass HUD (`1`) or classic 1.6 sprites (`0`) |
-| `hnsru_hud_edit` | *(command)* | Open interactive drag & scale HUD editor |
+| `hnsru_hud` | `1` | Panorama Clean HUD (`1`) or classic 1.6 sprites (`0`) |
+| `hnsru_hud_edit` | *(command)* | Open interactive drag, X/Y resize, grid/snap & share-code HUD editor |
 | `hnsru_hud_fog` | `1` | Show FOG / ShowPre jump readout (works even with `hnsru_hud 0`) |
 | `hnsru_hud_speed` | `1` | Speedometer below crosshair |
+| `hnsru_hud_pre` | `1` | Show Prestrafe readout below speedometer |
 | `hnsru_jumpstats_reset` | *(command)* | Reset BHOP / GS / SGS Jump Stats in `TAB` |
 | `hnsru_crosshair` | `1` | CS:GO-style crosshair + Share Code import/export |
 | `hnsru_radar` | `1` | Automatic live radar from map geometry |
