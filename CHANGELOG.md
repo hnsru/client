@@ -2,6 +2,23 @@
 
 # Changelog
 
+## [0.5.1] — 2026-12-01
+
+### Direct3D 11 Fallback & Legacy GPU Compatibility
+- Added a full hardware **Direct3D 11** fallback backend (`Feature Level 10_0 .. 11_1`, offline-compiled DXBC SM 4.0 shaders, dynamic `d3d11.dll`/`dxgi.dll` loading) that activates automatically whenever Direct3D 12 and Vulkan are unavailable — restoring full hardware-accelerated rendering on older GPUs such as GeForce GT 730 (Fermi/Kepler), GTX 400–700, Intel HD 3000/4000, and AMD HD 5000+.
+- Enabled **DXBC Shader Model 5.1** in `SDL_GPU` Direct3D 12 so SM 5.1 GPUs run natively on D3D12 without requiring SM 6.0 DXIL.
+- Added **Direct3D 11** to **Options -> Video -> GPU Backend** and added `-d3d11` / `-dx11` launch flags, improved startup GPU error details, and updated launcher video-recovery to reset `GpuBackend` to `auto`.
+
+### CS2 1-to-1 Crosshair & Share Code Compatibility
+- Added full import/export support for live 46-character **CS2 (`CS...`)** share codes (paste pro-player CS2 crosshairs directly) alongside legacy **CS:GO (`CSGO-...`)** codes.
+- Added pixel-exact CS2 crosshair mode (`hnsru_crosshair_cs2`), all 10 styles (`cl_crosshairstyle 0..9`), custom Full/Half RGBA outline color & alpha, CS2 sniper scope dot color support, and localized **Options -> Crosshair** controls.
+
+### Manual Opt-In Updates (No Silent Auto-Update)
+- Disabled silent background downloading and automatic binary restart/replacement.
+- Update checks are now strictly read-only: when an update is available, you can read the full changelog (**Notes**), open the release page on **GitHub**, dismiss the banner, or explicitly click **Download** and **Restart & Apply** (Ed25519 + SHA-256 verified) whenever you choose.
+
+---
+
 ## [0.5.0] — 2026-12-01
 
 ### Multi-Language UI Localization (`EN / RU / ZH-CN`)
