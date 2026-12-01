@@ -2,6 +2,34 @@
 
 # Changelog
 
+## [0.5.0] — 2026-12-01
+
+### Multi-Language UI Localization (`EN / RU / ZH-CN`)
+- Localized all 18 RmlUi interface screens (Main Menu, Topbar, Options, Server Browser, Demos, HUD & HUD Editor, Scoreboard, Buy/Team Menus, Chat, Console, Loading Screen, MOTD, Connect) into **English**, **Russian**, and **Simplified Chinese**.
+- Added automatic OS language detection on first launch (`hnsru_lang "auto"`) with instant live language switching (no restart required) from **Options -> Player** or the compact **EN / RU / 中文** topbar quick-switcher.
+- Added external runtime JSON dictionary override support (`<exe_dir>/hnsru_lang/*.json` and `<gamedir>/hnsru_lang/*.json`), Unicode CLDR pluralization, and bilingual UTF-8 **Options** search across localized labels and CVar names.
+- Polished Cyrillic and CJK typography and layout spacing across the topbar and HUD Editor.
+
+### Vulkan Backend, MSAA, Reversed-Z & Composite Post-FX
+- Enabled the native **Vulkan** GPU backend alongside Direct3D 12 with a **GPU Backend** selector (`Auto` / `Direct3D 12` / `Vulkan`) and `Restart Required` badge in **Options -> Video**.
+- Added live hardware **MSAA** (`r_msaa 0/2/4/8`) and **Alpha-to-Coverage** (`r_msaa_a2c`) for smooth edges on world geometry, grates, ladders, and masked models without restarting.
+- Switched 3D depth buffering to **Reversed-Z** (`[1.0 -> 0.0]` on `D32_FLOAT`) across world geometry, viewmodels, skybox, and decals to eliminate far-distance Z-fighting.
+- Added a pre-UI **Composite Post-FX** shader with **Bayer 8x8 Dithering** (`gl_dither`), **Color Saturation** (`r_saturation`), and post-gamma correction (`r_post_gamma`).
+- Added **Unfocused FPS Limit** (`r_fps_unfocused`, default `60`) to save GPU/CPU power when Alt-Tabbed while preserving Split-Loop physics, and restored the `1000` render FPS ceiling.
+
+### Renderer Performance Optimizations
+- Added conservative 128x64 SSE2 **CPU Software Occlusion Culling** (`r_occlusion`) with zero false-occlusion guarantees to skip hidden studio models and brush entities on heavy maps.
+- Added static device-local **BSP index buffers** with draw-run coalescing and CPU backface culling for brush models.
+- Added load-time **Studio submesh sorting** by material/bone palette and O(1) static prop bone matrix caching.
+- Upgraded the **GPU texture registry** to O(1) 16-bit-safe generation handles with FIFO reuse and cached samplers, plus case-insensitive `SKY`/`SCROLL` texture markers.
+
+### Windowing & Texture Filtering Fixes
+- Eliminated the brief windowed black flash during startup and exit after the SDL3 migration by deferring `SDL_ShowWindow` until the final video mode is applied and hiding the window before fullscreen/GPU teardown.
+- Fixed `gl_texturemode` reverting to `GL_NEAREST` after restart when legacy `r_prefertexturefiltering "0"` existed in `config.cfg`: `gl_texturemode` now wins within the same command frame and bidirectionally syncs `r_prefertexturefiltering`; `r_prefertexturefiltering 1` also no longer resets Bilinear back to Trilinear. Added `gl_texturemode` to `hnsru_user.cfg` fallback and added `GL_NEAREST` to the **Options -> Video** dropdown.
+- Fixed legacy `Mod_LoadTextures` clobbering `gl_filter_min` on map load so world and studio textures immediately honor `gl_texturemode`.
+
+---
+
 ## [0.4.1] — 2026-12-01
 
 ### Renderer Fixes
