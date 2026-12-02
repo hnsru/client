@@ -2,6 +2,22 @@
 
 # Changelog
 
+## [0.6.1] — 2026-12-02
+
+### Auto-Retry for Full Servers
+- **Smart Auto-Retry queue** with a top-anchored status pill across menus (`WAITING FOR SLOT` with live players/map/ping/elapsed timer, **Join Now**, and **Cancel**) and a compact non-intrusive HUD pill while playing on another server (localized in EN / RU / ZH-CN).
+- **1-click entry points**: added **Wait for Slot** directly on `"Server is full"` disconnect notices, Server Browser toolbar / context menu / Game Info modal, and the **Friends Playing** card on the Home screen.
+- **Fast & spam-safe polling**: caches A2S challenge tokens per server (1 UDP packet per 1.5s poll), connects immediately with zero countdown as soon as a slot opens, flashes the taskbar & chimes when unfocused, backs off politely on timeouts/rejects, detects reserved-slot caps (`amx_reservation`), and cancels automatically on fatal errors (bad password, ban, map mismatch).
+- **Server connection & history fixes**: fixed reversed IPv4 byte order in server connect notifications (fixing Server History / Reconnect addresses) and ensured pending HTTP/FastDL downloads cancel cleanly on new `connect` / `disconnect` commands.
+
+### Vanilla-Exact Split-Loop Demo Recording (Demo Scanner Parity)
+- **Strict engine-tick demo synchronization**: locked demo record timestamps in Split-Loop mode to the physics tick clock, double-buffered demo view snapshots so extra visual frames (`r_fps_max` > `fps_max`) never overwrite recorded viewangles, and reconciled local weapon event angles and `r_fps_smooth 1` punchangles with the committed engine tick — eliminating false positives in external demo scanners (such as `SPEEDHACK TYPE 1`, `FPS HACK TYPE 1`, `AIM TYPE 8/10`, and `NO SPREAD TYPE 1/2`) while preserving full visual FPS smoothness.
+
+### HUD & Radar
+- **Radar during sniper zoom**: kept the radar visible above the sniper scope vignette (AWP, Scout, AUG, SG550, G3SG1), matching classic Counter-Strike 1.6 behavior.
+
+---
+
 ## [0.6.0] — 2026-12-02
 
 ### Demo Recording Overhaul (Zero-Stutter I/O, Own Voice & Engine-FPS Parity)
