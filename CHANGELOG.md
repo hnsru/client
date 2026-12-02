@@ -2,6 +2,26 @@
 
 # Changelog
 
+## [0.6.0] — 2026-12-02
+
+### Demo Recording Overhaul (Zero-Stutter I/O, Own Voice & Engine-FPS Parity)
+- **Async buffered demo writer**: demo packet and frame writes now stream through a double-buffered background writer with batched disk flushes instead of synchronous per-frame writes, eliminating demo-recording micro-stutters on older drives and auto-recording servers while keeping standard `demoheader.dmf` compatibility.
+- **Record own voice in demos** (`hnsru_demo_record_voice`, default `1`, toggleable in **Options -> Audio**): captures your local Push-to-Talk voice packets into recorded POV demos so your own voice plays back cleanly without enabling `voice_loopback`.
+- **Strict Engine-FPS demo recording**: POV demos under Split-Loop now record strictly at engine tick rate rather than visual render FPS, keeping recorded `.dem` files compact and 100% vanilla-accurate.
+
+### Fast Demo Playback, Keyframe Seeking & Demo Bar UX
+- **Faster demo loading & seeking**: replaced per-frame heap allocations with a zero-copy flat-offset demo index and added a live engine **keyframe snapshot cache** with time-budgeted **silent fast-seek** (suppressing intermediate sounds, temp entities, decals, and HUD flashes while seeking, with a `SEEKING` badge on the Demo Bar).
+- **Demo Bar & Scoreboard UX fixes**: restored mouse cursor interaction on the Demo Bar (`F2`) during demo playback, stopped `+showscoreboard` from hiding the Demo Bar or snapping the cursor to the center of the screen on POV demos, and switched timeline scrubbing to smooth drag-preview with seek on release.
+
+### Streamlined Push-to-Talk (Anti-Stutter Voice)
+- Added **Streamlined Push-to-Talk** (`voice_always_sample_mic`, default `0`, toggleable in **Options -> Audio**): keeps the Steam voice capture stream warm while active on a server and discards idle buffers locally, eliminating `+voicerecord` micro-stutters on affected microphone setups while still transmitting audio strictly while the Push-to-Talk key is held.
+
+### Video Content Options & Console Substring Autocomplete
+- Added **Enable HD models if available** (`cstrike_hd`) and **Allow custom addon content** (`cstrike_addon`) toggles in **Options -> Video** (localized in EN / RU / ZH-CN).
+- Upgraded **Developer Console** autocomplete (`Tab` and suggestion list) from prefix-only to case-insensitive **substring** matching (with prefix matches ranked first) so any CVar or command can be found by a fragment of its name.
+
+---
+
 ## [0.5.2] — 2026-12-02
 
 ### Nightvision & Lighting Fixes (KZ Fullbright + Vanilla NVG)
