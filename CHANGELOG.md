@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [0.6.2] — 2026-12-02
+
+### Direct3D 12 Renderer Fix
+- **Fixed D3D12 beam/sprite corruption after decals**: separated 32-byte dynamic decal vertices (`gl3_brushvert_t`) and 24-byte immediate-mode vertices (`ImmediateVertex`, used by beams, particles, and sprites) into dedicated GPU vertex buffers and added vertex-stride tracking in the command executor. Previously, when a world decal (such as a player spray) rendered right before `TE_BEAMPOINTS` jump-trajectory beams on Direct3D 12, SDL3's D3D12 backend retained the 32-byte decal stride across the pipeline switch, stretching beam quads into full-screen horizontal green/yellow/white bands at certain camera angles.
+- **Beam & fog hardening**: guarded `hudWorldToScreen` against near-zero `clip_w` when a beam endpoint crosses the camera plane (preventing `Inf`/`NaN` screen normals) and replaced the debug-green disabled-fog fallback color with black.
+
+---
+
 ## [0.6.1] — 2026-12-02
 
 ### Auto-Retry for Full Servers
