@@ -2,6 +2,33 @@
 
 # Changelog
 
+## [0.6.3] — 2026-12-03
+
+### Server Compatibility, File Consistency & Crash Diagnostics
+- **Fixed false file-consistency kicks (`Bad file ...`) on ReChecker / `force_unmodified` servers**: zero-initialized `MD5_Hash_File` digests when a checked file does not exist (preventing uninitialized stack or previous-file hashes from being reported for non-existent cheat probes such as `CT-Shield.asi`), eliminated a use-after-free in `cl.consistency_list[].filename` when unsafe file types (`.asi`, `.dll`, `..`) are skipped from downloads, and enabled `FS_FileExists` checks unconditionally for `force_model_specifybounds_if_avail`.
+- **FastDL compatibility**: added `.detail`, `.lmp`, `.ogg`, and `.loc` to allowed FastDL asset extensions and allowed download roots located inside user symlinked/junctioned Steam library folders (while still blocking reparse points inside server-provided relative paths).
+- **Automatic crash dumps**: fatal crashes and unhandled exceptions now save a minidump (`.dmp`) and human-readable diagnostic summary (`crash_report.txt` with version, GPU backend, map, server, and FastDL context) to `<exe_dir>/crashdumps/` to speed up bug triage.
+
+### 5:4 (`1280x1024`) FOV Parity & Crisp FBO Upscaling
+- **Steam-exact 5:4 FOV parity**: resolutions narrower than 4:3 (such as `1280x1024`) now always lock to the classic 4:3 vertical FOV baseline (`86.30°` HFOV / `73.74°` VFOV) regardless of `gl_widescreen_yfov`, matching Steam CS 1.6 pixel-for-pixel.
+- **Sharp 5-tap Catmull-Rom FBO upscaling (`r_upscale_filter`)**: non-native resolutions scaled inside the FBO composite pass (e.g. `1280x1024 -> 1080p`) now use a crisp 5-tap Catmull-Rom bicubic filter by default (`r_upscale_filter 1`; `0` = bilinear, `2` = nearest) with zero overhead at 1:1 native resolution and without `-nofbo` Alt-Tab issues.
+
+### Developer Console Performance & Input Fixes
+- **Eliminated console open and typing freezes**: replaced full 500-line DOM teardown/rebuild on open/close with an incremental warm DOM log, switched autocomplete scoring to zero-allocation ASCII matching with top-5 `partial_sort`, and reduced idle console polling from 30 Hz to 4 Hz.
+- **Vanilla Tab completion**: pressing `Tab` in the Developer Console now appends a trailing space after completing a command or CVar while still cycling through matches on repeated `Tab` presses.
+- **Fixed `Ё` / `` ` `` in chat and text fields**: pressing the physical grave/tilde key while typing in game chat (`say` / `say_team`) or any non-console text field (such as Options Nickname or Search) now types the character instead of opening the console.
+
+### HUD, Radar, Scoreboard, Chat & Options Fixes
+- **Fixed chat texture corruption**: deferred RmlUi font/glyph atlas updates before rendering so incoming Cyrillic/UTF-8 chat messages can no longer turn into white texture blocks.
+- **Fixed radar ghost players & leaked enemy HP**: stale radar dots now clear cleanly on disconnect, death, team change, or out-of-range updates, and enemy health is never exposed on the radar or scoreboard.
+- **Radar Icon Scale** (`hnsru_radar_icon_scale`, `0.50..2.00`, default `1.00`): added a slider in **Options -> Crosshair & Radar** (EN / RU / ZH-CN) to scale radar arrows and player dots independently.
+- **Grenade ammo display**: holding HE / Flashbang / Smoke now shows a clean single grenade count without `/ 0` or the `AMMO` label.
+- **Scoreboard Steam Blocked badge**: players blocked in Steam now show a dedicated blocked icon in the Tab scoreboard.
+- **Complete `hud_draw 0` coverage**: `hud_draw 0` now hides all HUD layers consistently, including spectator banners, centerprint, progress bars, statusbar, chat log, AMXX menus, and AMXX HUD messages.
+- **Fixed Options Nickname spam**: editing Nickname in **Options -> Player** now commits `name` once on Enter, Apply, blur, or closing Options (rejecting blank names) instead of spamming the server on every keystroke.
+
+---
+
 ## [0.6.2] — 2026-12-02
 
 ### Direct3D 12 Renderer Fix
