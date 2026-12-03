@@ -1,10 +1,10 @@
 {
   "channel": "release",
-  "version": "0.6.5",
-  "min_version": "0.6.5",
+  "version": "0.6.6",
+  "min_version": "0.6.6",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.6.5/hnsru.exe",
-  "sha256": "0e55b657fe3b42305695f67c961e01ba6a952684e76fc57ae243582e977ed3ff",
-  "size": 14351360,
-  "notes": "### Renderer Performance (Direct3D 12 / Vulkan / Direct3D 11)\n- **Fixed severe FPS drops on servers with animated / remapped custom models** (such as color-cycling `Remap*` / `DM_Base.bmp` studio skins): replaced per-entity texture destroy/recreate churn with a content-addressed 512-slot LRU remap skin cache so entities share cached GPU textures with zero mid-frame texture recreations or render-pass splits (up to ~10x higher FPS on Direct3D 12 in remap-heavy scenes).\n- **Fixed Direct3D 12 unaligned texture upload stalls**: aligned RGBA8 texture uploads and small mipmap levels (`32..1`) to D3D12's 256-byte row-pitch requirement (`64` pixels), eliminating temporary staging buffer allocations and slow row-repack fallbacks on non-64-aligned textures (e.g. `200x280`).\n- **Faster map & model loading**: batched off-frame GPU texture and buffer uploads during resource precaching into compact command-buffer submissions instead of submitting one command buffer per texture, cutting map load overhead across Direct3D 12, Vulkan, and Direct3D 11.\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.6.6/hnsru.exe",
+  "sha256": "92aa95220485b1235272344645be43f87497120dcd8bdb574caeb74c85c9e831",
+  "size": 14354944,
+  "notes": "### Sound Engine Crash Fix & Updater Relaunch Hygiene\n- **Fixed crash when connecting to servers with missing or evicted sounds (`S_MixChannelsToPaintbuffer`)**: added missing null-cache handling across the audio mixer (`S_MixChannelsToPaintbuffer`, `S_CheckWavEnd`, `S_LoadSound`, `S_LoadStreamSound`, `VOX_LoadSound`), guarded stream channel cleanup against freeing unallocated cache entries, protected against invalid `.wav` loop ranges, and prevented `S_FindName` from recycling `sfx_t` slots still referenced by active or ambient channels during map/server transitions.\n- **Clean updater relaunch environment**: `Restart & Apply` now strips inherited Steam session environment variables (`SteamUser`, `SteamAppUser`, `SteamClientLaunch`, `SteamOverlayGameId`, `SteamTenfoot`, `SteamID`, `STEAM_ID`) when spawning the updated client executable.\n"
 }
