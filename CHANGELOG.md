@@ -2,6 +2,15 @@
 
 # Changelog
 
+## [0.6.5] — 2026-12-03
+
+### Renderer Performance (Direct3D 12 / Vulkan / Direct3D 11)
+- **Fixed severe FPS drops on servers with animated / remapped custom models** (such as color-cycling `Remap*` / `DM_Base.bmp` studio skins): replaced per-entity texture destroy/recreate churn with a content-addressed 512-slot LRU remap skin cache keyed by model, texture, and effective colors. Entities now share cached GPU textures with zero mid-frame texture recreations or render-pass splits (restoring up to ~10× higher FPS on Direct3D 12 in remap-heavy scenes).
+- **Fixed Direct3D 12 unaligned texture upload stalls**: aligned RGBA8 texture uploads and small mipmap levels (`32..1`) in the ring transfer buffer to D3D12's 256-byte row-pitch requirement (`64` pixels), eliminating temporary per-upload staging buffer allocations and slow row-repack fallbacks on non-64-aligned textures (such as `200x280` skins).
+- **Faster map & custom model loading**: batched off-frame GPU texture and buffer uploads during map/model precaching into compact command-buffer submissions instead of submitting one GPU command buffer per texture, noticeably speeding up initial map load on Direct3D 12, Vulkan, and Direct3D 11.
+
+---
+
 ## [0.6.4] — 2026-12-03
 
 ### ReChecker File Consistency Hotfix (Steam `hw.dll` Parity)
