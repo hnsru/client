@@ -2,6 +2,14 @@
 
 # Changelog
 
+## [0.6.6] — 2026-12-03
+
+### Sound Engine Crash Fix & Updater Relaunch Hygiene
+- **Fixed crash when connecting to servers with missing or evicted sounds (`S_MixChannelsToPaintbuffer`)**: added missing null-cache handling in the audio mixer (`S_MixChannelsToPaintbuffer`, `S_CheckWavEnd`, `S_LoadSound`, `S_LoadStreamSound`, and `VOX_LoadSound`), guarded stream channel cleanup against freeing unallocated cache entries, protected against invalid loop ranges on malformed `.wav` files, and prevented `S_FindName` from recycling `sfx_t` slots still playing on active or ambient channels during map transitions.
+- **Clean updater relaunch environment**: `Restart & Apply` now strips stale inherited Steam session environment variables (`SteamUser`, `SteamAppUser`, `SteamClientLaunch`, `SteamOverlayGameId`, `SteamTenfoot`, `SteamID`, `STEAM_ID`) when spawning the updated client executable.
+
+---
+
 ## [0.6.5] — 2026-12-03
 
 ### Renderer Performance (Direct3D 12 / Vulkan / Direct3D 11)
