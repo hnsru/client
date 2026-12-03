@@ -1,10 +1,10 @@
 {
   "channel": "release",
-  "version": "0.6.6",
-  "min_version": "0.6.6",
+  "version": "0.6.7",
+  "min_version": "0.6.7",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.6.6/hnsru.exe",
-  "sha256": "92aa95220485b1235272344645be43f87497120dcd8bdb574caeb74c85c9e831",
-  "size": 14354944,
-  "notes": "### Sound Engine Crash Fix & Updater Relaunch Hygiene\n- **Fixed crash when connecting to servers with missing or evicted sounds (`S_MixChannelsToPaintbuffer`)**: added missing null-cache handling across the audio mixer (`S_MixChannelsToPaintbuffer`, `S_CheckWavEnd`, `S_LoadSound`, `S_LoadStreamSound`, `VOX_LoadSound`), guarded stream channel cleanup against freeing unallocated cache entries, protected against invalid `.wav` loop ranges, and prevented `S_FindName` from recycling `sfx_t` slots still referenced by active or ambient channels during map/server transitions.\n- **Clean updater relaunch environment**: `Restart & Apply` now strips inherited Steam session environment variables (`SteamUser`, `SteamAppUser`, `SteamClientLaunch`, `SteamOverlayGameId`, `SteamTenfoot`, `SteamID`, `STEAM_ID`) when spawning the updated client executable.\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.6.7/hnsru.exe",
+  "sha256": "ebc86ac2f6caf33d9f7d7985f8d93a50eb03b5cc25e6745b04bf90a609c3401d",
+  "size": 14371328,
+  "notes": "### Renderer & Visual Parity (Steam HL-Legacy / HL25)\n- **Fixed 5:4 (`1280x1024`) world & viewmodel FOV parity**: removed narrower-than-4:3 Hor- clamping so `1280x1024` (and other `<= 4:3` resolutions) keep exact `90.00°` HFOV / `77.32°` VFOV for both world and viewmodel (matching vanilla HL-Legacy and HL25 1:1), while Hor+ remains active on widescreen (`> 4:3`) resolutions.\n- **Fixed brighter skyboxes with `gl_dither 0`**: matched Steam `hw.dll` `R_LoadSkys` behavior in the skybox loader so TGA skybox faces only pass through `texgammatable` (`v |= v >> 6` for RGB `< 252`) when `gl_dither != 0` and reload live when `gl_dither` or `gamma` changes; stopped `hnsru_user.cfg` from overriding `gl_dither` stored in `config.cfg`.\n- **Fixed Vulkan-only stretched lines on complex (>85-bone) studio models**: capped per-draw studio bone palettes at 80 bones (`3840 B <= 4096 B` SDL3 Vulkan dynamic UBO descriptor range) across shaders and studio cache, splitting higher-bone-count models cleanly across palettes.\n- **Fixed blurry/darkened studio models & default gamma**: fixed inverted `STUDIO_NF_NOMIPS` handling in studio texture loading (matching Steam `hw.dll` mip-0 sharpness), guarded `studio.hlsl` against zero-length vertex normals (`NaN` diffuse lighting), and aligned default `gamma` from `2.2` to `2.5`.\n\n### Audio & HTML MOTD\n- **Native x64 MP3 playback (`mp3 play`, server connect music)**: added a native Windows Media Foundation + SDL3 `SDL_AudioStream` MP3 player with dynamic `mfplat.dll`/`mfreadwrite.dll` loading (zero static MF DLL imports for Windows N compatibility), restoring `mp3 play`, `mp3 stop`, `mp3 fadeout`, `mp3 pause`/`resume`, and `MP3Volume`.\n- **Smooth HTML MOTD scrolling & scrollbar dragging**: eliminated abrupt scroll jumps and Edge elastic overscroll bounce in WebView2 MOTD windows, and fixed dragging the MOTD scrollbar thumb with the mouse.\n"
 }
