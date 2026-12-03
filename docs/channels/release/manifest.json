@@ -1,10 +1,10 @@
 {
   "channel": "release",
-  "version": "0.6.4",
-  "min_version": "0.6.4",
+  "version": "0.6.5",
+  "min_version": "0.6.5",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.6.4/hnsru.exe",
-  "sha256": "670142677622dcfe6f8a97cc012e92daeb35563f01522bccdcb5ce9cdb82b48f",
-  "size": 14342144,
-  "notes": "### ReChecker File Consistency Hotfix (Steam `hw.dll` Parity)\n- **Fixed false `Bad file` kicks on ReChecker servers introduced in `v0.6.3`** (such as `Bad file cl_dlls/particleman.dll` and `Bad file models/player/leet/leet.mdl`): restored exact Steam `hw.dll` `CL_SendConsistencyInfo` / `MD5_Hash_File` behavior by keeping the MD5 `digest` buffer scoped across all iterations of the consistency loop without zeroing it on missing files.\n- ReChecker prepends `delta.lst` and detects missing files specifically by comparing `hash == m_PrevHash`; zeroing `digest` in `v0.6.3` reset `m_PrevHash` to `0` and caused ReHLDS to reject the next existing file. Initializing `digest` once before the loop eliminates both the `v0.6.2` inner-scope undefined behavior and the `v0.6.3` regression while keeping the `cl.consistency_list[].filename` use-after-free fix intact.\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.6.5/hnsru.exe",
+  "sha256": "0e55b657fe3b42305695f67c961e01ba6a952684e76fc57ae243582e977ed3ff",
+  "size": 14351360,
+  "notes": "### Renderer Performance (Direct3D 12 / Vulkan / Direct3D 11)\n- **Fixed severe FPS drops on servers with animated / remapped custom models** (such as color-cycling `Remap*` / `DM_Base.bmp` studio skins): replaced per-entity texture destroy/recreate churn with a content-addressed 512-slot LRU remap skin cache so entities share cached GPU textures with zero mid-frame texture recreations or render-pass splits (up to ~10x higher FPS on Direct3D 12 in remap-heavy scenes).\n- **Fixed Direct3D 12 unaligned texture upload stalls**: aligned RGBA8 texture uploads and small mipmap levels (`32..1`) to D3D12's 256-byte row-pitch requirement (`64` pixels), eliminating temporary staging buffer allocations and slow row-repack fallbacks on non-64-aligned textures (e.g. `200x280`).\n- **Faster map & model loading**: batched off-frame GPU texture and buffer uploads during resource precaching into compact command-buffer submissions instead of submitting one command buffer per texture, cutting map load overhead across Direct3D 12, Vulkan, and Direct3D 11.\n"
 }
