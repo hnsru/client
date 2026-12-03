@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [0.6.4] — 2026-12-03
+
+### ReChecker File Consistency Hotfix (Steam `hw.dll` Parity)
+- **Fixed false `Bad file` kicks on ReChecker servers introduced in `v0.6.3`** (such as `Bad file cl_dlls/particleman.dll` and `Bad file models/player/leet/leet.mdl`): restored exact Steam `hw.dll` `CL_SendConsistencyInfo` / `MD5_Hash_File` behavior by keeping the MD5 `digest` buffer scoped across all iterations of the consistency loop without zeroing it on missing files. ReChecker prepends `delta.lst` and detects missing files specifically by comparing `hash == m_PrevHash`; zeroing the digest in `v0.6.3` reset ReChecker's `m_PrevHash` to `0` and caused ReHLDS to reject the very next existing file. Zero-initializing `digest` once before the loop (instead of per-iteration) eliminates both the `v0.6.2` inner-scope UB and the `v0.6.3` `m_PrevHash == 0` regression while keeping the `cl.consistency_list[].filename` use-after-free fix intact.
+
+---
+
 ## [0.6.3] — 2026-12-03
 
 ### Server Compatibility, File Consistency & Crash Diagnostics
