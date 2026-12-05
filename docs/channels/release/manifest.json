@@ -1,10 +1,10 @@
 {
   "channel": "release",
-  "version": "0.6.10",
-  "min_version": "0.6.10",
+  "version": "0.6.11",
+  "min_version": "0.6.11",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.6.10/hnsru.exe",
-  "sha256": "55a49fd273819f29370a39133e462f8b9a0eba7c4370803cd07b92c4cad099ac",
-  "size": 14414336,
-  "notes": "### Chat UI\n- **Fixed chat input bar and history vertical jump when typing**: reserved a consistent single-line height (`line-height: 2.0rem; min-height: 2.0rem;`) for `.chat-input-text` and prevented flex shrinking on the mode badge (`SAY`/`TEAM`) and caret so opening chat and typing/clearing text no longer shifts the input box or chat history above it.\n\n### Build & Release Infrastructure\n- **Automated clean-room CI/CD builds**: removed legacy unused precompiled upstream SDK binaries and migrated release builds, unit tests, and Ed25519 manifest signing to GitHub Actions.\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.6.11/hnsru.exe",
+  "sha256": "edde48c4db17b0b8c53b135763d823d280bfa8ecde0afa11fe4b83c0b07e9a96",
+  "size": 14433792,
+  "notes": "### HUD & HUD Editor\n- **Independent Armor and Money HUD elements**: split Armor and Money out of Vitals so Health, Armor, and Money can each be independently toggled, moved, resized, scaled, framed, and shared via HUD share codes (`v3` mask support with full `v1`/`v2` backward compatibility).\n- **Customizable Target ID (`hud_centerid`) in HUD Editor**: added the player-name status text as a dedicated `Target ID` HUD element (`NoBox` default frame style; follows `hud_centerid` until repositioned, scaled, styled, or hidden in HUD Editor).\n- **Digits-only FPS counter**: removed the `\"FPS\"` text label from the top-right FPS pill so only the numeric framerate is displayed.\n\n### Config Durability & Crash Safety\n- **Crash-safe config writes and automatic `.bak` recovery**: added flushed atomic file replacement (`FlushFileBuffers` + `MOVEFILE_WRITE_THROUGH`) and verified `.bak` backups with automatic corruption/zero-fill recovery on startup and profile reload for `config.cfg`, `hnsru_user.cfg`, and `hnsru_hud_layout.cfg`.\n\n### HTML MOTD\n- **Fixed mouse wheel scrolling over page body**: updated wheel event cursor routing with fallback to MOTD center, enabled Chromium focus emulation with a preceding `mouseMoved` event before `mouseWheel`, and added a passive JavaScript `wheel` fallback for scrollable containers and same-origin iframes (fixes map ranking pages requiring the cursor over the scrollbar).\n"
 }
