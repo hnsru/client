@@ -2,6 +2,53 @@
 
 # Changelog
 
+## [0.7.3] — 2026-12-06
+
+### Legacy WDDM 1.x Fullscreen, D3D11 Alt-Tab / Toast Fix & Split-Loop 200+ FPS Stability
+- **Fixed Windows 10 `IDXGIFactory5` false-positive `ALLOW_TEARING` on legacy WDDM 1.x D3D11 GPUs (`Radeon HD 5000/6000`, Catalyst `8.17.x`)**: `IDXGIFactory5::CheckFeatureSupport(DXGI_FEATURE_PRESENT_ALLOW_TEARING)` reports OS-level DWM capability (`TRUE`) on Windows 10 even when the active GPU driver is WDDM 1.x (`UMD < 21`, `FL 11_0`), which previously selected `FLIP_DISCARD` and locked Fullscreen to 75 Hz VBlank. The D3D11 backend now verifies the active adapter's WDDM 2.1+ driver version (`UMD >= 21` and `FL >= 11_1`) before enabling Flip-Model tearing, routing WDDM 1.x GPUs cleanly to uncapped `DXGI_SWAP_EFFECT_DISCARD`.
+- **Fixed Direct3D 11 Fullscreen `Alt+Tab` and desktop toast notifications dropping out of Independent Flip (`100 FPS` lock + DWM input lag)**: stopped passing `IDXGIDevice1::SetMaximumFrameLatency(1)` on `FLIP_DISCARD` swapchains (which stalled `Present(0, ALLOW_TEARING)` on DWM's desktop VBlank token during Composed Flip transitions and prevented Independent Flip re-promotion), matched SDL3 D3D12's GPU `D3D11_QUERY_EVENT` frame-slot pacing + `DXGI_SCALING_NONE` / 2-buffer Flip setup, and explicitly raised + recreated the D3D11 swapchain on Fullscreen restore.
+- **Fixed periodic 5-second FPS dips (`160–175`) at `r_fps_max 200+` introduced in `v0.7.2`**: scoped fractional render-grid phase preservation (`AdvanceSplitRenderGrid`) strictly to sub-2x incommensurate caps (`120` / `144` / `165` / `180` FPS vs `100 Hz` physics), restoring instant 1-frame harmonic re-sync (`oldrealtime = realtime`) for `200` / `240` / `300` / `500` FPS.
+- **Accurate 0.5s sliding-window visual FPS counter (`cl_showfps` & `net_graph`)**: replaced Half-Life's legacy 2-frame `0.4/0.6` (`0.5/0.5`) instantaneous EMA with a 0.5s wall-clock sliding ring buffer (`frames / sum_dt`, matching `eng` FPS), eliminating `100..122` readout aliasing at `r_fps_max 120` and single-frame latch spikes on the HUD.
+
+---
+
+## [0.7.2] — 2026-12-06
+
+### Legacy GPU Fullscreen, Frame Pacing, Classic Bob & Pinned Servers
+- **Legacy WDDM 1.x Direct3D 11 `DXGI_SWAP_EFFECT_DISCARD` fallback**: added non-blocking `IMMEDIATE` `Present(0, 0)` BitBlt discard swapchain path when Flip-Model tearing is unavailable.
+- **Fixed `r_fps_max 120` / `144` phase-reset lock and `hnsru_reflex 1` `eng` FPS dips on older GPUs (`Radeon R7 250`)**: preserved fractional visual render cadence across deferred `cmd_tick` frames, excluded open console/menu UI frames from gameplay peak draw-cost tracking, woke `HnsruReflex_WaitForCmdTick` 200 µs ahead of `100 Hz` ticks, and eliminated 2-frame `ema_fence_wait` oscillation when GPU-bound.
+- **1:1 vanilla remote player interpolation & 100 Hz clock slewing in Split-Loop**: bypassed redundant 10 ms exponential `VisualDamping` on live remote players and gated `CL_AdjustClock()` strictly to `100 Hz` `cmd_tick`s.
+- **Classic CS 1.6 viewmodel bobbing (`cl_bobstyle`)**: `0` = Classic CS 1.6 default without HL25 side-tilt, `1` = HL25 tilt, `2` = Off / Static (**Options → HNS / Physics**).
+- **Startup Window selector (`hnsru_startup_screen`) & Pinned Servers**: choose whether launching opens **Home**, **Servers (Favorites)**, **Servers (History)**, or **Demos**, and pin/reorder favorite or history servers.
+
+---
+
+## [0.7.1] — 2026-12-06
+
+### HTML MOTD & CJK / IME Input Stability
+- **Fixed client freeze when clicking inside HTML MOTD pages under East-Asian / third-party IMEs**: migrated MOTD WebView2 hosting to windowless DirectComposition (`CreateCoreWebView2CompositionController`) on a disabled offscreen host window, eliminating cross-process `AttachThreadInput` focus contention.
+- **Scoped `SDL_StartTextInput` & IME activation strictly to focused text inputs**: IME composition now activates only when an editable `<input>` / `<textarea>` is focused in UI menus or inside an HTML MOTD page.
+
+---
+
+## [0.7.0] — 2026-12-06
+
+### Engine FPS Stability, Dedicated HUD Context & Micro-Freeze Fixes
+- **Locked-in 100 Hz physics (`eng` FPS) on slides & full 32/32 servers**: rolling-peak render deadline envelope in `ShouldDeferRenderForCmdTick`, sub-millisecond `cmd_tick` sleep guarding, and throttled idle Win32 message-pump polling.
+- **Dedicated in-game HUD RmlUi context & ~10× faster HUD layout**: isolated `hud.rml`, `chat.rml`, and `amxx_menu.rml` into a lightweight in-game context (`0` heavy menu/scoreboard updates during active gameplay).
+- **Eliminated micro-freezes on chat, `TAB`, and `ESC` & smooth spectator speedometer**: persistent DOM pooling for chat rows, background thread for atomic config disk flushes, 150 ms OLS regression spectator speed filter, and fixed silent client weapons after server switches.
+
+---
+
+## [0.6.7 – 0.6.11] — 2026-12-03 .. 2026-12-05
+
+- **HUD & Config (`0.6.11`)**: independent Health / Armor / Money HUD elements & `Target ID` (`hud_centerid`) in HUD Editor, digits-only FPS pill, crash-safe `FlushFileBuffers` atomic config writes with `.bak` auto-recovery, and smooth HTML MOTD body wheel scrolling.
+- **Chat & CI (`0.6.10`)**: fixed chat input vertical jump when typing and migrated to automated clean-room GitHub Actions builds with Ed25519 signing.
+- **Stability, Audio & Scoreboard (`0.6.9`)**: fixed `CL_ParsePacketEntities` heap overflow (#5) and GPU device-lost NULL deref (#5), made `stopsound` stop MP3/CD streams, expanded Windows Unicode fallback fonts, added `hnsru_hud_outline`, and ~43% faster adaptive `TAB` scoreboard with scale slider (`0.60..1.60`).
+- **Renderer & MP3 (`0.6.7–0.6.8`)**: fixed black textures on unlit/no-RAD maps, 5:4 (`1280×1024`) Steam FOV parity, `gl_dither 0` skybox brightness, >80-bone Vulkan studio models, crisp `STUDIO_NF_NOMIPS` skins, and native x64 MP3 playback.
+
+---
+
 ## [0.6.6] — 2026-12-03
 
 ### Sound Engine Crash Fix & Updater Relaunch Hygiene

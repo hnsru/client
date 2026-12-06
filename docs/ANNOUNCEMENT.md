@@ -233,34 +233,39 @@ This is a deliberate Fair Play choice for **KZ/HNS/Surf World Records (WR)**:
 
 ## 11. Quick Player Command Reference
 
-| Command / CVar | Default | Description |
-| :--- | :--- | :--- |
-| `fps_max` | `100` | Real physics & movement rate (`100` HNS/KZ, `133` Surf) |
-| `r_fps_max` | `500` | Visual display FPS up to `1000` (`0` to disable Split-Loop) |
-| `r_fps_unfocused` | `60` | Alt-Tab / unfocused FPS cap (`0` to disable) |
-| `r_fps_smooth` | `0` | Camera pacing (`0` Raw 1.6 / `1` Lerp / `2` Extrap) |
-| `cl_spec_interp` | `0.05` | Smoothness of player & spectator interpolation |
-| `hnsru_reflex` | `1` | Native `SDL_GPU` Reflex-Lite low-latency pacing (`0` Off / `1` On / `2` Boost) |
-| `r_msaa` | `0` | Live hardware MSAA anti-aliasing (`0` / `2` / `4` / `8`) |
-| `r_msaa_a2c` | `1` | MSAA Alpha-to-Coverage for grates, ladders & masked textures |
-| `r_occlusion` | `1` | Conservative SSE2 CPU software occlusion culling (`0` / `1`) |
-| `r_saturation` | `1.0` | Post-FX color saturation multiplier (`0.0..2.0`) |
-| `gl_dither` | `1` | Pre-UI Bayer 8×8 dithering pass (`0` / `1`) |
-| `hnsru_fov` | `90` | Custom world Field of View (`10..179`) |
-| `viewmodel_fov` | `90` | Custom viewmodel Field of View (`10..179`) |
-| `hnsru_hide_viewmodel` | `0` | Viewmodel visibility (`0` Show / `1` Hide All / `2` Hide Knife Only) |
-| `hnsru_lang` | `auto` | Interface language (`auto` / `en` / `ru` / `zh_cn`) |
-| `net_graph` | `0` | Network graph & physics FPS monitor (`0..3`) |
-| `hnsru_hud` | `1` | Panorama Clean HUD (`1`) or classic 1.6 sprites (`0`) |
-| `hnsru_hud_edit` | *(command)* | Open interactive drag, X/Y resize, grid/snap & share-code HUD editor |
-| `hnsru_hud_fog` | `1` | Show FOG / ShowPre jump readout (works even with `hnsru_hud 0`) |
-| `hnsru_hud_speed` | `1` | Speedometer below crosshair |
-| `hnsru_hud_pre` | `1` | Show Prestrafe readout below speedometer |
-| `hnsru_jumpstats_reset` | *(command)* | Reset BHOP / GS / SGS Jump Stats in `TAB` |
-| `hnsru_crosshair` | `1` | CS:GO-style crosshair + Share Code import/export |
-| `hnsru_radar` | `1` | Automatic live radar from map geometry |
-| `hnsru_radar_style` | `0` | Radar look (`0` textured / `1` blueprint) |
-| `hnsru_vol_steps` | `1.0` | Separate footstep volume (`hnsru_vol_ambient`, `hnsru_vol_weapons`, etc.) |
-| `hnsru_fastdl` | `1` | Multi-threaded FastDL downloads (`hnsru_fastdl_threads`) |
-| `hnsru_motd_mute` | `1` | Mute audio in HTML MOTD (`cl_disablehtmlmotd 1` for text only) |
-| `hnsru_changelog` | *(command)* | Open the latest update changelog window |
+| Command / CVar | Default | Range / Values | Description |
+| :--- | :--- | :--- | :--- |
+| `fps_max` | `100` | `20..100` (`..1000` with `fps_override 1`) | Real physics & movement rate (`100` HNS/KZ, `133` Surf) |
+| `r_fps_max` | `500` | `0` or `20..1000` | Visual display FPS (`0` or `<= fps_max` disables Split-Loop) |
+| `r_fps_unfocused` | `60` | `0` or `10..1000` | Alt-Tab / unfocused FPS cap (`0` to disable) |
+| `r_fps_smooth` | `0` | `0` / `1` / `2` | Local camera pacing (`0` Raw 1.6 / `1` Lerp / `2` Extrap) |
+| `cl_spec_interp` | `0.05` | `0.0..0.25` | Spectator-only interpolation delay in seconds (`0` Off = uses `ex_interp`; when `> 0`, uses `max(ex_interp, cl_spec_interp)` while spectating without affecting live play) |
+| `cl_bobstyle` | `0` | `0` / `1` / `2` | Viewmodel bobbing (`0` Classic CS 1.6 / `1` HL25 tilt / `2` Off) |
+| `hnsru_reflex` | `1` | `0` / `1` / `2` | Native `SDL_GPU` Reflex-Lite low-latency pacing (`0` Off / `1` On / `2` Boost) |
+| `hnsru_reflex_max_queued` | `1` | `1..3` | Maximum in-flight GPU frames when `hnsru_reflex` is active |
+| `r_msaa` | `0` | `0` / `2` / `4` / `8` | Live hardware MSAA anti-aliasing |
+| `r_msaa_a2c` | `1` | `0` / `1` | MSAA Alpha-to-Coverage for grates, ladders & masked textures |
+| `r_occlusion` | `1` | `0` / `1` | Conservative SSE2 CPU software occlusion culling |
+| `r_saturation` | `1.0` | `0.0..2.0` | Post-FX color saturation multiplier (`0.0` grayscale, `> 1.0` vivid) |
+| `r_post_gamma` | `1.0` | `0.5..2.0` | Post-FX display gamma (`< 1.0` brightens dark maps without nightvision) |
+| `gl_dither` | `1` | `0` / `1` | Pre-UI Bayer 8×8 dithering pass |
+| `hnsru_fov` | `90` | `10..179` | Custom world Field of View |
+| `viewmodel_fov` | `90` | `10..179` | Custom viewmodel Field of View |
+| `hnsru_hide_viewmodel` | `0` | `0` / `1` / `2` | Viewmodel visibility (`0` Show / `1` Hide All / `2` Hide Knife Only) |
+| `hnsru_startup_screen` | `home` | `home` / `servers` / `history` / `demos` (`0..3`) | Initial screen opened on client launch |
+| `hnsru_lang` | `auto` | `auto` / `en` / `ru` / `zh_cn` | Interface language |
+| `net_graph` | `0` | `0..3` | Network graph & physics/render FPS monitor |
+| `hnsru_hud` | `1` | `0` / `1` | Panorama Clean HUD (`1`) or classic 1.6 sprites (`0`) |
+| `hnsru_hud_edit` | *(command)* | — | Open interactive drag, X/Y resize, grid/snap & share-code HUD editor |
+| `hnsru_hud_fog` | `1` | `0` / `1` | Show FOG / ShowPre jump readout (works even with `hnsru_hud 0`) |
+| `hnsru_hud_speed` | `1` | `0` / `1` | Speedometer below crosshair |
+| `hnsru_hud_pre` | `1` | `0` / `1` | Show Prestrafe readout below speedometer |
+| `hnsru_jumpstats_reset` | *(command)* | — | Reset BHOP / GS / SGS Jump Stats in `TAB` |
+| `hnsru_crosshair` | `1` | `0` / `1` | CS:GO-style crosshair + Share Code import/export |
+| `hnsru_radar` | `1` | `0` / `1` | Automatic live radar from map geometry |
+| `hnsru_radar_style` | `0` | `0` / `1` | Radar look (`0` textured / `1` blueprint) |
+| `hnsru_vol_steps` | `1.0` | `0.0..1.0` | Per-category volume (`hnsru_vol_ambient`, `hnsru_vol_weapons`, `hnsru_vol_shells`, `hnsru_vol_vox`, `hnsru_vol_world`) |
+| `hnsru_fastdl` | `1` | `0` / `1` | Multi-threaded HTTP/HTTPS FastDL downloads |
+| `hnsru_fastdl_threads` | `8` | `1..15` | Parallel worker threads for FastDL |
+| `hnsru_motd_mute` | `1` | `0` / `1` | Mute audio in HTML MOTD (`cl_disablehtmlmotd 1` for text only) |
+| `hnsru_changelog` | *(command)* | — | Open the latest update changelog window |
