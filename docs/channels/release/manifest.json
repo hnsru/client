@@ -4,7 +4,7 @@
   "min_version": "0.8.1",
   "asset_name": "hnsru.exe",
   "download_url": "https://github.com/hnsru/client/releases/download/v0.8.1/hnsru.exe",
-  "sha256": "b6e8b76b7c4a030807981bd8665abce709e22a47966213fa4d6c02b82c1f419e",
-  "size": 18868224,
-  "notes": "### Vulkan Alt-Tab / Minimized Crash Hotfix\n- **Fixed Vulkan crash (`0xC0000005` at `+0x60D489` in `VULKAN_INTERNAL_CreateUniformBuffer`) while minimized (`Alt+Tab`) or loading large maps**: in SDL3's Vulkan backend, `SDL_SubmitGPUCommandBuffer` skips completed command-buffer cleanup and uniform-buffer pool recycling whenever a window is claimed but no swapchain image was acquired (`swapchain_tex_ == nullptr` while minimized), eventually exhausting `VkDeviceMemory` allocations. `GpuDevice::EndFrame()` now drains unpresented minimized frames synchronously via `SDL_WaitForGPUFences`, and `GpuDevice::FlushOffFrameUploads()` periodically fence-drains batched off-frame texture uploads during heavy map loads.\n"
+  "sha256": "f8a352398402bc4dda2400002f2fce5b6e9021917c7d27bd7c888a99496ba739",
+  "size": 15887872,
+  "notes": "### Vulkan Alt-Tab / Minimized Crash Hotfix\n- **Fixed Vulkan crash (`0xC0000005` in `VULKAN_INTERNAL_CreateUniformBuffer`) when `Alt+Tab` / minimized during gameplay or map loading**: in SDL3's Vulkan backend, `SDL_SubmitGPUCommandBuffer` skips command-buffer recycling and uniform-buffer pool return (`performCleanups = false`) whenever a window is claimed (`claimedWindowCount > 0`) but no swapchain texture was acquired (`swapchain_tex_ == nullptr` while minimized), accumulating thousands of uncleaned command buffers until `vkAllocateMemory` fails (`\"Failed to bind memory for buffer!\"`). `GpuDevice::EndFrame()` now submits unpresented minimized frames with a fence wait (`SDL_SubmitGPUCommandBufferAndAcquireFence` + `SDL_WaitForGPUFences`), and `GpuDevice::FlushOffFrameUploads()` periodically drains batched off-frame texture uploads via fence during heavy map loads.\n"
 }
