@@ -1,10 +1,10 @@
 {
   "channel": "release",
-  "version": "0.8.0",
-  "min_version": "0.8.0",
+  "version": "0.8.1",
+  "min_version": "0.8.1",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.8.0/hnsru.exe",
-  "sha256": "b80ae086c713cc32dd3062d1b4e5ec2c676b3272b6ce7ba01b010be8ea429225",
-  "size": 15886848,
-  "notes": "HNSRU Client v0.8.0 (release)\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.8.1/hnsru.exe",
+  "sha256": "b6e8b76b7c4a030807981bd8665abce709e22a47966213fa4d6c02b82c1f419e",
+  "size": 18868224,
+  "notes": "### Vulkan Alt-Tab / Minimized Crash Hotfix\n- **Fixed Vulkan crash (`0xC0000005` at `+0x60D489` in `VULKAN_INTERNAL_CreateUniformBuffer`) while minimized (`Alt+Tab`) or loading large maps**: in SDL3's Vulkan backend, `SDL_SubmitGPUCommandBuffer` skips completed command-buffer cleanup and uniform-buffer pool recycling whenever a window is claimed but no swapchain image was acquired (`swapchain_tex_ == nullptr` while minimized), eventually exhausting `VkDeviceMemory` allocations. `GpuDevice::EndFrame()` now drains unpresented minimized frames synchronously via `SDL_WaitForGPUFences`, and `GpuDevice::FlushOffFrameUploads()` periodically fence-drains batched off-frame texture uploads during heavy map loads.\n"
 }
