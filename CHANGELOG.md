@@ -2,6 +2,13 @@
 
 # Changelog
 
+## [0.8.1] — 2026-12-15
+
+### Vulkan Alt-Tab / Minimized Crash Hotfix
+- **Fixed Vulkan crash (`0xC0000005` at `+0x60D489` in `VULKAN_INTERNAL_CreateUniformBuffer`) while minimized (`Alt+Tab`) or loading large maps**: in SDL3's Vulkan backend, `SDL_SubmitGPUCommandBuffer` skips completed command-buffer cleanup and uniform-buffer pool recycling whenever a window is claimed but no swapchain image was acquired (`swapchain_tex_ == nullptr` while minimized), eventually exhausting `VkDeviceMemory` allocations. `GpuDevice::EndFrame()` now drains unpresented minimized frames synchronously via `SDL_WaitForGPUFences`, and `GpuDevice::FlushOffFrameUploads()` periodically fence-drains batched off-frame texture uploads during heavy map loads.
+
+---
+
 ## [0.8.0] — 2026-12-15
 
 ### HNS & KZ Training Lab 2.0 & Grenade Lineup Lab (PiP)
