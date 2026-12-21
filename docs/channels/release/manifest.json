@@ -1,11 +1,11 @@
 {
   "channel": "release",
-  "version": "0.8.5",
-  "min_version": "0.8.5",
+  "version": "0.8.6",
+  "min_version": "0.8.6",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.8.5/hnsru.exe",
-  "sha256": "9bda0ab3c33550fe7ec46e41fbf99fcf5959bb48c9260fcdc3214c5ed8a9a951",
-  "text_sha256": "5ea459f26971c0d5f1c9a718f0dc058db1169882f70c5efae622c6a0c9675e9c",
-  "size": 16150528,
-  "notes": "### HUD & Spectator Camera State Sync\n- **Spectator `ForceCam` & round-transition HUD state sync**: synchronized `ForceCam` (`mp_forcecamera`, `mp_forcechasecam`, `mp_fadetoblack`) observer state and cleaned up transient HUD timers across round and team transitions.\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.8.6/hnsru.exe",
+  "sha256": "c2e11e6780f950afe5dca430ba4eb4d1931e26a633ed66747b34a706a54141c9",
+  "text_sha256": "73fa5d4dfaabe9e4bad99756d2e939803ef438987314c39e5360187c150ef094",
+  "size": 16152064,
+  "notes": "### LAN Map Recompile & High-FPS Player Model Fixes\n- **LAN map hot-recompile & `Restart` fix**: fixed `Fatal Error: maps/<map>.bsp has been modified since starting the engine` when recompiling a `.bsp` (or updating local map sprites/models) during an active Practice / KZ Run / LAN session and clicking **Restart** (`ESC -> Training -> Restart`) or running `restart` / `map <name>` in the console, while keeping strict CRC validation intact on online servers.\n- **High-FPS standing player model rotation (`StudioEstimateGait`) fix**: replaced legacy integer truncation (`abs((int)difference) < 0.1`) with an FPS-independent angular step threshold (`min(0.1f, 10.0f * dt)`) matching HL25 1:1 at `<= 100 FPS` and preventing standing lower-body (`gaityaw`) rotation from stalling at `300 / 500 / 1000+` Split-Loop render FPS.\n"
 }
