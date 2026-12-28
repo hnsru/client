@@ -1,11 +1,11 @@
 {
   "channel": "release",
-  "version": "0.8.6",
-  "min_version": "0.8.6",
+  "version": "0.8.7",
+  "min_version": "0.8.7",
   "asset_name": "hnsru.exe",
-  "download_url": "https://github.com/hnsru/client/releases/download/v0.8.6/hnsru.exe",
-  "sha256": "c2e11e6780f950afe5dca430ba4eb4d1931e26a633ed66747b34a706a54141c9",
-  "text_sha256": "73fa5d4dfaabe9e4bad99756d2e939803ef438987314c39e5360187c150ef094",
-  "size": 16152064,
-  "notes": "### LAN Map Recompile & High-FPS Player Model Fixes\n- **LAN map hot-recompile & `Restart` fix**: fixed `Fatal Error: maps/<map>.bsp has been modified since starting the engine` when recompiling a `.bsp` (or updating local map sprites/models) during an active Practice / KZ Run / LAN session and clicking **Restart** (`ESC -> Training -> Restart`) or running `restart` / `map <name>` in the console, while keeping strict CRC validation intact on online servers.\n- **High-FPS standing player model rotation (`StudioEstimateGait`) fix**: replaced legacy integer truncation (`abs((int)difference) < 0.1`) with an FPS-independent angular step threshold (`min(0.1f, 10.0f * dt)`) matching HL25 1:1 at `<= 100 FPS` and preventing standing lower-body (`gaityaw`) rotation from stalling at `300 / 500 / 1000+` Split-Loop render FPS.\n"
+  "download_url": "https://github.com/hnsru/client/releases/download/v0.8.7/hnsru.exe",
+  "sha256": "d9b8ac6610fbdb09478bed7b025110a5bfe8cc8031f801d23a7f3ab27d5f51e3",
+  "text_sha256": "9925ace2da5e688c395bee46c3262892a74a400b1e59af28a1eb73bb74889240",
+  "size": 16152576,
+  "notes": "### Renderer Crash Fixes & Classic HUD (`hnsru_hud 0`) Improvements\n- **Fixed studio renderer crash on invisible / 0-triangle `.mdl` models (#11)**: guarded `studioSetupRenderer` and `studioRestoreRenderer` when `studioCacheGet` returns `nullptr` (e.g. custom invisible `v_knife.mdl` viewmodels or server dummy `.mdl` entities with 0 meshes or missing external `*T.mdl` textures).\n- **32-bit brush index buffers & large ZHLT map support (`kzcn_minimalism`) (#10)**: upgraded brush and decal GPU index buffers from `16-bit` (`uint16_t`) to `32-bit` (`uint32_t` / `SDL_GPU_INDEXELEMENTSIZE_32BIT`), eliminating the `65,536` vertices-per-texture limit (`\"Too many vertices per texture\"` crash on minimalist/large maps such as `kzcn_minimalism`), expanded `Mod_DecompressVis` PVS buffers from `8,192` to `65,536` leaves, and added `LUMP_LIGHTING` bounds checks on face `lightofs`.\n- **Speedometer & Spectator target nickname in Classic HUD mode (`hnsru_hud 0`) (#2)**: decoupled the Speedometer / Prestrafe readout from `hnsru_hud 1` so `hnsru_hud_speed` and `hnsru_hud_pre` work independently alongside classic CS 1.6 HUD sprites (matching `hnsru_hud_fog` and `net_graph`), and kept the top-center spectator target nickname banner active when spectating in `hnsru_hud 0`.\n"
 }
